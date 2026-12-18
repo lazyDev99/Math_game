@@ -122,6 +122,15 @@ body.dark .mode-ctrl{background:var(--paper)}
 .stim-question{font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.03em;position:absolute;top:10px;left:50%;transform:translateX(-50%);white-space:nowrap}
 .stim-symbol{font-size:clamp(40px,11vw,60px);line-height:1;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-weight:700;white-space:nowrap;padding:0 4px}
 
+/* Stacked fractions: numerator over a horizontal bar over the denominator */
+.mrow{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.mop{padding:0 .14em}
+.mpar{font-size:1.9em;font-weight:300;line-height:.8;padding:0 .02em}
+.frac{display:inline-flex;flex-direction:column;align-items:stretch;text-align:center;font-size:.82em;line-height:1.1;margin:0 .05em}
+.frac .fn{padding:0 .22em .07em;border-bottom:.075em solid currentColor;min-width:.9em}
+.frac .fd{padding:.07em .22em 0;min-width:.9em}
+.ans-btn .frac{font-size:1.12em}   /* fractions on answer buttons: bigger, so they read at arm's length */
+
 /* BLACKOUT — equation briefly vanishes; card keeps its size, choices stay
    tappable underneath the mask the whole time. */
 .blackout-mask{
@@ -291,108 +300,6 @@ body.dark .name-input{background:var(--paper);color:var(--ink)}
 body.dark .ans-btn{color:var(--ink)}
 body.dark .rounds-ctrl{background:var(--paper)}
 
-/* POLISH PASS */
-:root{
-  --bg:#f3f1ec;
-  --paper:#fff;
-  --ink:#171717;
-  --ink2:#393632;
-  --muted:#8d8880;
-  --border:#ded9d1;
-  --p1:#2864f0;
-  --p1-light:#eaf0ff;
-  --p2:#e34b25;
-  --p2-light:#fff0eb;
-  --gold:#f2b632;
-  --shadow-sm:0 2px 6px rgba(27,24,20,.08);
-  --shadow:0 18px 40px rgba(27,24,20,.12),0 3px 8px rgba(27,24,20,.08);
-}
-button,input{font:inherit}
-button:focus-visible,input:focus-visible{outline:3px solid rgba(40,100,240,.42);outline-offset:3px}
-#titleScreen::before,#titleScreen::after{
-  content:"";position:absolute;width:42vw;height:42vw;border-radius:50%;
-  filter:blur(70px);opacity:.14;pointer-events:none;
-}
-#titleScreen::before{background:var(--p1);left:-18vw;top:18vh}
-#titleScreen::after{background:var(--p2);right:-18vw;bottom:12vh}
-.title-grid{opacity:.3;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent)}
-.title-content{z-index:1}
-.title-eyebrow{letter-spacing:.28em}
-.title-word{font-size:clamp(84px,24vw,144px);text-shadow:3px 4px 0 rgba(21,87,232,.08)}
-.title-tagline{margin-bottom:20px}
-.opp-row,.mode-row{background:rgba(255,255,255,.62);padding:10px;border:1px solid rgba(222,217,209,.8);border-radius:18px;box-shadow:var(--shadow-sm)}
-.opp-row{gap:7px;margin-bottom:12px}
-.mode-row{margin-top:14px}
-.names-row{gap:12px}
-.name-input{background:rgba(247,244,239,.8);border-color:var(--border);box-shadow:inset 0 1px 2px rgba(0,0,0,.03)}
-.rounds-row{margin-top:14px}
-.start-btn{margin-top:16px;border-radius:18px;letter-spacing:.14em;box-shadow:0 5px 0 #34312e,0 12px 24px rgba(17,16,16,.14);transition:transform .12s,box-shadow .12s,filter .12s}
-.start-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.start-btn:active{transform:translateY(4px);box-shadow:0 1px 0 #34312e,0 4px 10px rgba(17,16,16,.12)}
-.dark-toggle{backdrop-filter:blur(8px);background:rgba(255,255,255,.5)}
-
-#gameScreen{background:var(--bg)}
-.player-half{position:relative;padding:12px 12px;gap:10px}
-.player-half::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
-.player-half.p1::before{background:linear-gradient(to bottom,rgba(40,100,240,.1),transparent 52%)}
-.player-half.p2::before{background:linear-gradient(to top,rgba(227,75,37,.1),transparent 52%)}
-.half-header{max-width:330px}
-.half-name{font-size:12px;letter-spacing:.04em;text-transform:uppercase}
-.half-score{font-size:42px;text-shadow:0 2px 0 rgba(0,0,0,.06)}
-.half-round{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
-.stim-card{width:min(310px,88vw);min-height:132px;border:1px solid rgba(255,255,255,.8);box-shadow:var(--shadow);border-radius:26px;padding:31px 14px 22px}
-.stim-card::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--p1),var(--p2))}
-.stim-question{font-size:10px;letter-spacing:.14em}
-.stim-symbol{font-size:clamp(42px,11vw,62px);letter-spacing:-.03em}
-.answer-row-wrap{width:min(310px,88vw)}
-.answer-row{width:min(310px,88vw);gap:10px}
-.ans-btn{height:66px;border:1px solid rgba(222,217,209,.8);border-radius:16px;box-shadow:0 5px 0 #d5d0c8,0 9px 18px rgba(27,24,20,.08);transition:transform .1s cubic-bezier(.34,1.56,.64,1),box-shadow .1s,filter .1s,background .15s}
-.ans-btn:hover{background:#faf9f7}
-.ans-btn:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 #d5d0c8}
-.freeze-overlay{top:50%;left:50%;transform:translate(-50%,-50%);flex-direction:column;gap:1px;width:118px;height:80px;padding:8px;border-radius:20px;background:rgba(36,111,190,.9);box-shadow:0 10px 24px rgba(22,70,120,.25);backdrop-filter:blur(4px)}
-.freeze-ic{font-size:18px}
-.freeze-sec{font-size:20px}
-.freeze-label{font-size:8px}
-.center-strip{min-height:42px;padding:6px 12px;gap:4px;background:rgba(255,255,255,.72);border-top:1px solid var(--border);border-bottom:1px solid var(--border);backdrop-filter:blur(8px)}
-.mode-badge{font-size:8px}
-.match-progress{font-family:'Inter',sans-serif;font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase}
-.s-dot{width:7px;height:7px}
-.pen-overlay.p1o{background:linear-gradient(to bottom,rgba(40,100,240,.2),transparent 50%)}
-.pen-overlay.p2o{background:linear-gradient(to top,rgba(227,75,37,.2),transparent 50%)}
-
-#roundResult{background:var(--bg)}
-.rr-half{gap:10px}
-.rr-winner{font-size:clamp(40px,11vw,62px);text-shadow:0 3px 0 rgba(0,0,0,.06)}
-.rr-box{border:1px solid rgba(222,217,209,.7);box-shadow:var(--shadow-sm)}
-.rr-box .n{font-size:30px}
-.fin-half{position:relative}
-.fin-half.winner-bg{background:radial-gradient(circle at center,rgba(15,158,88,.13),transparent 65%)}
-.fin-half.loser-bg{opacity:.66}
-.fin-trophy{font-size:42px;filter:drop-shadow(0 5px 7px rgba(0,0,0,.12))}
-.fin-winner{font-size:clamp(38px,10vw,58px);text-shadow:0 3px 0 rgba(0,0,0,.06)}
-.stat-grid{gap:8px}
-.stat-box{border:1px solid rgba(222,217,209,.7);box-shadow:var(--shadow-sm);padding:10px 6px}
-.stat-box .sv{font-size:24px}
-.verdict-box{box-shadow:0 10px 24px rgba(0,0,0,.15)}
-.play-again-btn{box-shadow:0 -4px 18px rgba(0,0,0,.12);letter-spacing:.14em}
-body.dark .opp-row,body.dark .mode-row{background:rgba(30,27,24,.72);border-color:var(--border)}
-body.dark .name-input{background:rgba(30,27,24,.8)}
-body.dark .dark-toggle{background:rgba(30,27,24,.7)}
-body.dark .center-strip{background:rgba(30,27,24,.78)}
-@media (max-height:700px){
-  .title-word{font-size:clamp(70px,20vw,112px)}
-  .title-tagline{margin-top:8px;margin-bottom:10px}
-  .opp-row,.mode-row{padding:7px}
-  .rounds-row{margin-top:8px}
-  .start-btn{margin-top:10px;padding:14px}
-  .player-half{gap:6px;padding:7px 10px}
-  .stim-card{min-height:112px;padding-top:27px}
-  .ans-btn{height:56px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
-}
-
 /* DARK TOGGLE */
 .dark-toggle{
   position:absolute;top:14px;right:14px;width:36px;height:36px;
@@ -497,7 +404,7 @@ body.dark .center-strip{background:rgba(30,27,24,.78)}
         <button class="mode-btn" id="modeComplexBtn">Complex</button>
         <button class="mode-btn" id="modeBlackoutBtn">Blackout</button>
       </div>
-      <div class="mode-desc" id="modeDesc">Friendly percentages and algebra mixed with classic arithmetic. Starts gentle, ramps up as you go.</div>
+      <div class="mode-desc" id="modeDesc">Friendly percentages, fractions and algebra mixed with classic arithmetic. Starts gentle, ramps up as you go.</div>
     </div>
     <button class="start-btn" id="startBtn">▶ START DUEL</button>
   </div>
@@ -556,7 +463,7 @@ body.dark .center-strip{background:rgba(30,27,24,.78)}
       <h3>Scoring</h3>
       <ul>
         <li>Most correct answers across all rounds wins the match.</li>
-        <li>Questions get harder as the match goes on. Roughly 70% are percentages and algebra; the rest are classic arithmetic.</li>
+        <li>Questions get harder as the match goes on. Roughly 70% are percentages, fractions and algebra; the rest are classic arithmetic. Fraction answers are always in lowest terms.</li>
         <li>Reaction times are tracked quietly and revealed at the end, alongside the final score.</li>
       </ul>
     </div>
@@ -613,7 +520,6 @@ body.dark .center-strip{background:rgba(30,27,24,.78)}
   <!-- Center strip -->
   <div class="center-strip">
     <div class="mode-badge" id="modeBadge">COMPLEX MODE</div>
-    <div class="match-progress" id="matchProgress">ROUND 1 / 10</div>
     <div class="streak-row" id="streakRow"></div>
   </div>
 
@@ -1273,9 +1179,154 @@ function genAlgebraQuestion(mode,progress){
   return finishQuestion({text,label,hint,ans,errs,kind,tier,resultText,cpu:algCpu(tier,kind)}, W, minVal);
 }
 
+// ═══════════════════════════════════════════════════════
+// FRACTIONS (addition + multiplication) — answers are fractions in LOWEST TERMS
+// ═══════════════════════════════════════════════════════
+// Text uses {n/d} tokens; setMath() draws them as real stacked fractions.
+// Operands are always in lowest terms, and so are all four choices. The three
+// wrong choices are fractions numerically close to the answer, with a strong
+// preference for ones that LOOK like it (same denominator, numerator off by
+// one or two) and for classic slips: adding tops and bottoms, forgetting to
+// convert numerators, being one step off, etc. The answer's rank by value is
+// random, and at least one wrong choice shares its denominator while at least
+// one doesn't, so neither "the odd denominator" nor "the extreme value" tells.
+function fReduce(n,d){ const g=gcd(n,d); return [n/g,d/g]; }
+function fTok(f){ return `{${f[0]}/${f[1]}}`; }
+function fAdd(a,b){ return fReduce(a[0]*b[1]+b[0]*a[1], a[1]*b[1]); }
+function fMul(a,b){ return fReduce(a[0]*b[0], a[1]*b[1]); }
+function fLowest(f){ return f[1]>=2 && f[0]>=1 && gcd(f[0],f[1])===1; }
+
+// P/D is the answer over the NATURAL common denominator (the lcd for sums, the
+// product of denominators for products), before reducing. Every wrong choice
+// is (P±k)/D reduced, so every denominator divides D: there is no
+// "that denominator is impossible" shortcut, only exact arithmetic works.
+function buildFractionChoices(ans, P, D, errs){
+  const need=NUM_CHOICES-1, n=ans[0], d=ans[1], av=n/d;
+  const struct=new Set();
+  (errs||[]).forEach(e=>{
+    if(Number.isInteger(e[0])&&Number.isInteger(e[1])&&e[0]>=1&&e[1]>=2){ const f=fReduce(e[0],e[1]); struct.add(f[0]+'/'+f[1]); }
+  });
+  const wpick=(arr,k)=>{
+    const out=[], a=arr.slice();
+    while(out.length<k && a.length){
+      let tot=a.reduce((s,x)=>s+x.w,0), r=Math.random()*tot, i=0;
+      for(;i<a.length-1;i++){ r-=a[i].w; if(r<=0) break; }
+      out.push(a.splice(i,1)[0]);
+    }
+    return out;
+  };
+  let best=null;
+  for(const widen of [1,1.5,2.2,3.5]){
+    const Wv=clamp(0.14*av, 3.5/D, 0.3)*widen;
+    const K=Math.max(2,Math.floor(Wv*D));
+    const low=[], up=[];
+    for(let k=-K;k<=K;k++){
+      if(k===0 || P+k<1) continue;
+      const f=fReduce(P+k,D);
+      if(f[1]<2) continue;
+      const w=(1/Math.abs(k))*(struct.has(f[0]+'/'+f[1])?5:1)*(f[1]===d?2:1);
+      (k<0?low:up).push({f,w});
+    }
+    if(low.length+up.length<need) continue;
+    for(let t=0;t<80;t++){
+      const r=randInt(0,need);                         // how many wrong choices sit below the answer
+      let nl=Math.min(r,low.length), nu=Math.min(need-r,up.length);
+      while(nl+nu<need){ if(low.length>nl) nl++; else if(up.length>nu) nu++; else break; }
+      const ds=[...wpick(low,nl),...wpick(up,nu)].map(x=>x.f);
+      if(ds.length<need) continue;
+      const dens=ds.map(f=>f[1]);
+      // the answer's denominator must be neither uniquely the biggest nor uniquely the smallest
+      const ok2 = !dens.every(x=>x<d) && !dens.every(x=>x>d);
+      if(!best) best=ds;
+      if(ok2){ best=ds; break; }
+    }
+    if(best) break;
+  }
+  return best ? shuffle([ans,...best].map(fTok)) : [];
+}
+
+function fracCpu(tier,kind){
+  const T={add:[3000,5200,8000,11500], mul:[3200,4800,7000,10000]}[kind==='add'?'add':'mul'][tier];
+  const A=[0.93,0.86,0.76,0.64][tier];
+  return { timeMs:T+(kind==='combo'?2500:0), accuracy:A-(kind==='combo'?0.06:0) };
+}
+
+function genFractionQuestion(mode,progress){
+  const tier=pickTier(mode,progress);
+  const kinds = tier===0 ? ['add','mul']
+              : tier===1 ? ['add','mul','add3']
+              : tier===2 ? ['add','mul','add3','mul3']
+              : ['add','mul','add3','mul3','combo'];
+  const kind=pick(kinds);
+  const D1=[2,3,4,5,6,8,10,12], D2=[3,4,5,6,7,8,9], D3=[5,6,7,8,9,11,12];
+  const prop=(d)=>[randInt(1,d-1),d];
+  const okAns=f=>f[1]>=2 && f[0]<=60 && f[1]<=72 && f[0]/f[1]<4;
+  const cancels=(a,b)=>gcd(a[0],b[1])>1 || gcd(b[0],a[1])>1;
+  for(let tries=0;tries<600;tries++){
+    let text,label,errs=[],ans,k=kind,P,D;
+    if(kind==='add'){
+      let a,b;
+      if(tier===0){ const d=pick([4,5,6,7,8,9,10]); a=prop(d); b=prop(d); }
+      else if(tier===1){ const d=pick(D1), m=pick([2,3]); a=prop(d); b=prop(d*m<=24?d*m:d); }
+      else if(tier===2){ a=prop(pick(D2)); b=prop(pick(D2)); }
+      else { a=prop(pick(D3)); b=prop(pick(D3)); }
+      if(!fLowest(a)||!fLowest(b)) continue;
+      if(tier>=2 && a[1]===b[1]) continue;
+      ans=fAdd(a,b); text=`${fTok(a)} + ${fTok(b)}`; label='➕ FRACTION SUM';
+      const l=lcm(a[1],b[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1]);
+      P=s; D=l;
+      errs=[[a[0]+b[0],l],[s+1,l],[s-1,l],[s+2,l],[s-2,l]];
+    } else if(kind==='add3'){
+      const ds=tier===1?[2,3,4,6]:tier===2?[2,3,4,5,6,8]:[3,4,5,6,8,9,12];
+      const a=prop(pick(ds)), b=prop(pick(ds)), c=prop(pick(ds));
+      if(![a,b,c].every(fLowest)) continue;
+      ans=fAdd(fAdd(a,b),c); text=`${fTok(a)} + ${fTok(b)} + ${fTok(c)}`; label='➕ FRACTION SUM'; k='add';
+      const l=lcm(lcm(a[1],b[1]),c[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1])+c[0]*(l/c[1]);
+      P=s; D=l;
+      errs=[[a[0]+b[0]+c[0],l],[s+1,l],[s-1,l],[s+2,l],[s-2,l]];
+    } else if(kind==='mul'){
+      let a,b;
+      if(tier===0){ a=prop(pick([2,3,4,5])); b=prop(pick([2,3,4,5])); }
+      else if(tier===1){ a=prop(pick([2,3,4,6,8,9,10])); b=prop(pick([2,3,4,6,8,9,10])); }
+      else { const x=pick([4,5,6,7,8,9,10,12]), y=pick([4,5,6,7,8,9,10,12,14,15]); a=[randInt(1,x+3),x]; b=[randInt(1,y+3),y]; }
+      if(!fLowest(a)||!fLowest(b)) continue;
+      if((tier===1||tier===2) && !cancels(a,b)) continue;    // there is something to cross-cancel
+      if(a[0]>a[1] && b[0]>b[1]) continue;
+      ans=fMul(a,b); text=`${fTok(a)} × ${fTok(b)}`; label='✖️ FRACTION PRODUCT';
+      const n=a[0]*b[0], d=a[1]*b[1];
+      P=n; D=d;
+      errs=[[n+1,d],[n-1,d],[n+2,d],[n-2,d]];
+    } else if(kind==='mul3'){
+      const ds=tier===2?[2,3,4,5,6]:[3,4,5,6,8,9];
+      const a=[randInt(1,pick(ds)+1),pick(ds)], b=[randInt(1,pick(ds)+1),pick(ds)], c=[randInt(1,pick(ds)+1),pick(ds)];
+      if(![a,b,c].every(fLowest)) continue;
+      if([a,b,c].some(f=>f[0]>f[1])) continue;
+      ans=fMul(fMul(a,b),c); text=`${fTok(a)} × ${fTok(b)} × ${fTok(c)}`; label='✖️ FRACTION PRODUCT'; k='mul';
+      const n=a[0]*b[0]*c[0], d=a[1]*b[1]*c[1];
+      P=n; D=d;
+      errs=[[n+1,d],[n-1,d],[n+2,d],[n-2,d]];
+    } else { // combo: (a + b) × c
+      const a=prop(pick(D2)), b=prop(pick(D2)), c=[randInt(1,9),pick([2,3,4,5,6,8,9,10])];
+      if(![a,b,c].every(fLowest) || a[1]===b[1]) continue;
+      const sum=fAdd(a,b); ans=fMul(sum,c);
+      text=`(${fTok(a)} + ${fTok(b)}) × ${fTok(c)}`; label='🧮 BRACKETS FIRST'; k='combo';
+      const l=lcm(a[1],b[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1]);
+      P=s*c[0]; D=l*c[1];
+      errs=[[P+1,D],[P-1,D],[P+2,D],[P-2,D]];
+    }
+    if(!okAns(ans) || ans[1]<2) continue;
+    if(tier>=2 && ans[0]/ans[1]>2.5) continue;
+    const choices=buildFractionChoices(ans,P,D,errs);
+    if(choices.length!==NUM_CHOICES) continue;
+    return { symbol:text, question:label, hint:'lowest terms', answer:fTok(ans), choices,
+             resultText:`${text} = ${fTok(ans)}`, kind:'fraction-'+k, tier, cpu:fracCpu(tier,k) };
+  }
+  return genPercentQuestion(mode,progress);   // safety net, should never trigger
+}
+
 // ── ROUND PLAN ───────────────────────────────────────
 // Decides, once per match, what KIND of question each round is:
-//   ~70% new types (percentages and algebra, shuffled and evenly split)
+//   ~70% new types (percentages, algebra and fractions, shuffled and evenly split)
 //   ~30% classic (the original arithmetic/factorial pool, incl. Normal's
 //        two warm-up rounds, which count toward that 30%)
 function buildPlan(total,simpleMap){
@@ -1286,8 +1337,8 @@ function buildPlan(total,simpleMap){
   const extraClassic = Math.max(0, Math.round(total*0.3)-simpleCount);
   shuffle(free);
   const rest=free.slice(extraClassic);
-  let t = Math.random()<0.5 ? 'percent' : 'algebra';
-  rest.forEach(r=>{ plan[r]=t; t = t==='percent' ? 'algebra' : 'percent'; });
+  const FAMS=shuffle(['percent','algebra','fraction']);
+  rest.forEach((r,i)=>{ plan[r]=FAMS[i%FAMS.length]; });
   return plan;
 }
 
@@ -1296,6 +1347,7 @@ function generateEquation(round,total,simpleMap,plan,mode){
   const slot = plan ? plan[round] : 'classic';
   if(slot==='percent') return genPercentQuestion(mode,progress);
   if(slot==='algebra') return genAlgebraQuestion(mode,progress);
+  if(slot==='fraction') return genFractionQuestion(mode,progress);
   return genClassicQuestion(round,total,simpleMap);
 }
 
@@ -1388,8 +1440,8 @@ const modeComplexBtn=document.getElementById('modeComplexBtn');
 const modeBlackoutBtn=document.getElementById('modeBlackoutBtn');
 const modeDesc=document.getElementById('modeDesc');
 const MODE_DESCRIPTIONS={
-  normal:'Friendly percentages and algebra mixed with classic arithmetic. Starts gentle, ramps up as you go.',
-  complex:'Awkward percentages (17%, 29%…), tougher algebra and multi-step math. The four answers are nearly identical.',
+  normal:'Friendly percentages, fractions and algebra mixed with classic arithmetic. Starts gentle, ramps up as you go.',
+  complex:'Awkward percentages (17%, 29%…), unlike-denominator fractions, tougher algebra and multi-step math. The four answers are nearly identical.',
   blackout:'Complex-level questions that briefly vanish mid-round — solve from memory. A wrong guess also blanks out one or two digits, so you have to recall what you saw.'
 };
 function setMode(m){
@@ -1503,7 +1555,6 @@ function nextRound(){
   const txt=`ROUND ${G.round} / ${G.total}`;
   document.getElementById('gRound1').textContent=txt;
   document.getElementById('gRound2').textContent=txt;
-  document.getElementById('matchProgress').textContent=txt;
   document.getElementById('gName1').textContent=G.p1;
   document.getElementById('gName2').textContent=G.p2;
   document.getElementById('modeBadge').classList.toggle('show',G.mode!=='normal');
@@ -1553,13 +1604,27 @@ function nextRound(){
   },300);
 }
 
+// Draws {n/d} tokens as real stacked fractions; plain text stays plain text.
+function mathHTML(text){
+  if(text.indexOf('{')<0) return null;
+  return '<span class="mrow">'+text.split(/(\{\w+\/\w+\})/).filter(x=>x!=='').map(x=>{
+    const m=x.match(/^\{(\w+)\/(\w+)\}$/);
+    if(m) return '<span class="frac"><span class="fn">'+m[1]+'</span><span class="fd">'+m[2]+'</span></span>';
+    return '<span class="mop">'+x.replace(/ /g,'&nbsp;').replace(/[()]/g,c=>'<span class="mpar">'+c+'</span>')+'</span>';
+  }).join('')+'</span>';
+}
+function setMath(el,text){
+  const h=mathHTML(String(text));
+  if(h===null) el.textContent=text; else el.innerHTML=h;
+}
+
 // Renders G.stimulus into both cards at the start of a round.
 function renderStimulus(){
   [1,2].forEach(p=>{
     const sym=document.getElementById('sSym'+p);
     document.getElementById('sQ'+p).textContent=G.stimulus.question||'';
     document.getElementById('sHint'+p).textContent=G.stimulus.hint||'';
-    sym.textContent=G.stimulus.symbol||'';
+    setMath(sym,G.stimulus.symbol||'');
     sym.style.fontSize='';
   });
   requestAnimationFrame(fitStimSymbols);
@@ -1602,8 +1667,7 @@ function buildButtons(choices){
     row.innerHTML='';
     sh.forEach(ch=>{
       const btn=document.createElement('button');
-      btn.className='ans-btn'; btn.textContent=ch;
-      btn.setAttribute('aria-label','Answer '+ch);
+      btn.className='ans-btn'; btn.dataset.choice=ch; setMath(btn,ch);
       btn.addEventListener('pointerdown',e=>{ e.preventDefault(); tap(p,ch,btn); });
       row.appendChild(btn);
     });
@@ -1615,7 +1679,7 @@ function buildButtons(choices){
 
 function fitStimSymbols(){
   document.querySelectorAll('.stim-symbol').forEach(el=>{
-    let size=60;
+    let size = el.querySelector('.frac') ? 46 : 60;   // stacked fractions are about twice as tall
     el.style.fontSize=size+'px';
     while(size>18 && el.scrollWidth>el.clientWidth-4){
       size-=2;
@@ -1819,13 +1883,13 @@ function attemptCpuMove(accuracy){
   const row=document.getElementById('btns1');
   const buttons=[...row.querySelectorAll('button')];
   if(buttons.length===0) return;
-  const correctBtn = buttons.find(b=>b.textContent===G.stimulus.answer);
+  const correctBtn = buttons.find(b=>b.dataset.choice===G.stimulus.answer);
   const wrongBtns = buttons.filter(b=>b!==correctBtn);
   const willBeCorrect = Math.random() < accuracy;
   const chosenBtn = (willBeCorrect || wrongBtns.length===0) ? correctBtn : wrongBtns[randInt(0,wrongBtns.length-1)];
   if(!chosenBtn) return;
 
-  tap(1, chosenBtn.textContent, chosenBtn, true);
+  tap(1, chosenBtn.dataset.choice, chosenBtn, true);
 
   // If that was correct, G.roundOver is now true and the guard at the top
   // stops any further attempts. If it was wrong, re-derive fresh timing for
@@ -1872,7 +1936,7 @@ function tap(player, choice, btn, isCpu){
       const rw = player===1 ? G.roundWrong1 : G.roundWrong2;
       const maskCount = Math.min(rw,2);
       const sym=document.getElementById('sSym'+player);
-      sym.textContent=maskEquationText(G.stimulus.symbol,maskCount);
+      setMath(sym,maskEquationText(G.stimulus.symbol,maskCount));
       sym.style.fontSize='';
       requestAnimationFrame(fitStimSymbols);
 
@@ -1881,7 +1945,7 @@ function tap(player, choice, btn, isCpu){
       if(!lockedNow) G[rtKey]=setTimeout(()=>{   // locked out: stays masked until the round ends
         G[rtKey]=null;
         if(G.roundOver) return; // round already moved on — nextRound() will render the real equation fresh
-        sym.textContent=G.stimulus.symbol;
+        setMath(sym,G.stimulus.symbol);
         sym.style.fontSize='';
         requestAnimationFrame(fitStimSymbols);
       }, freezeMs);
@@ -1948,7 +2012,7 @@ function showRoundResult(winner){
   const eqText = G.stimulus.resultText || (G.stimulus.symbol + ' = ' + G.stimulus.answer);
 
   ['rrW1','rrW2'].forEach(id=>{ const el=document.getElementById(id); el.textContent=wName; el.className='rr-winner '+wClass; });
-  ['rrT1a','rrT1b'].forEach(id=>document.getElementById(id).textContent=eqText);
+  ['rrT1a','rrT1b'].forEach(id=>setMath(document.getElementById(id),eqText));
   ['rrT2a','rrT2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? (G.correct1+' – '+G.correct2) : (winner===1?G.correct1:G.correct2)+' pts');
   ['rrN1a','rrN1b'].forEach(id=>document.getElementById(id).textContent='ANSWER');
   ['rrN2a','rrN2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? '🔒 BOTH LOCKED OUT' : G.solvedFromMemory ? '🧠 FROM MEMORY' : wName.toUpperCase());
