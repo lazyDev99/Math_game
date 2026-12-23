@@ -5,10 +5,6 @@ function typicalSolveMs(){
 function freezeDurationFor(elapsedMs){ // elapsedMs = time since the round started
   const typ = typicalSolveMs();
   let ms = clamp(typ*FREEZE_MULT, FREEZE_MIN_MS, FREEZE_MAX_MS);
-  if(G.stimulus.word){   // long problems need longer freezes to deter guessing
-    ms = clamp(typ*0.75, 15000, 45000);
-    return Math.round(elapsedMs < typ*FAST_WRONG_FRAC ? Math.min(ms*FAST_WRONG_MULT,60000) : ms);
-  }
   if(elapsedMs < typ*FAST_WRONG_FRAC) ms = Math.min(ms*FAST_WRONG_MULT, FREEZE_HARD_CAP_MS);
   return Math.round(ms);
 }

@@ -61,7 +61,10 @@ function buildFractionChoices(ans, P, D, errs){
     }
     if(best) break;
   }
-  return best ? shuffle([ans,...best].map(fTok)) : [];
+  if(best) return shuffle([ans,...best].map(fTok));
+  const set=new Set([fTok(ans)]);   // fallback when too few near values exist
+  for(let k=1;set.size<NUM_CHOICES;k++) for(const m of [n+k,n-k]) if(m>0 && set.size<NUM_CHOICES) set.add(fTok(fReduce(m,d)));
+  return shuffle([...set]);
 }
 
 function fracCpu(tier,kind){

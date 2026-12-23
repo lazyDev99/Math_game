@@ -1,6 +1,6 @@
 // ── CONFIG ──────────────────────────────────────────
 const BETWEEN_MS    = 1600;   // pause between rounds
-const NUM_CHOICES   = 4;      // multiple-choice options per question
+const NUM_CHOICES   = 6;      // multiple-choice options per question
 
 // Freeze penalty for a wrong answer: escalates every wrong answer across
 // the whole match (not per-round). 3s, 5s, 7s, 9s...
@@ -14,7 +14,7 @@ const NUM_CHOICES   = 4;      // multiple-choice options per question
 //   2nd wrong answer in a round → locked out until the next round
 // If both players get locked out, nobody scores the round.
 const FREEZE_MULT = 1.25;
-const FREEZE_MIN_MS = 3000, FREEZE_MAX_MS = 15000, FREEZE_HARD_CAP_MS = 24000;
+const FREEZE_MIN_MS = 3000, FREEZE_MAX_MS = 10000, FREEZE_HARD_CAP_MS = 15000;
 const FAST_WRONG_FRAC = 0.25;     // wrong within 25% of typical solve time = a guess
 const FAST_WRONG_MULT = 2;
 const MAX_GUESSES_PER_ROUND = 2;
