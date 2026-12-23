@@ -1,5 +1,5 @@
 function showRoundResult(winner){
-  const wName = winner===0 ? 'لا نقطة' : winner===1 ? G.p1 : G.p2;
+  const wName = winner===0 ? 'NO POINT' : winner===1 ? G.p1 : G.p2;
   const wClass = winner===0 ? 'tie' : winner===1 ? 'p1' : 'p2';
 
   G.streakDots.push(winner);
@@ -9,9 +9,9 @@ function showRoundResult(winner){
 
   ['rrW1','rrW2'].forEach(id=>{ const el=document.getElementById(id); el.textContent=wName; el.className='rr-winner '+wClass; });
   ['rrT1a','rrT1b'].forEach(id=>{ const el=document.getElementById(id); el.dir='auto'; setMath(el,eqText); });
-  ['rrT2a','rrT2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? (G.correct1+' – '+G.correct2) : (winner===1?G.correct1:G.correct2)+' نقطة');
-  ['rrN1a','rrN1b'].forEach(id=>document.getElementById(id).textContent='الإجابة');
-  ['rrN2a','rrN2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? '🔒 خرج اللاعبان' : G.solvedFromMemory ? '🧠 من الذاكرة' : wName.toUpperCase());
+  ['rrT2a','rrT2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? (G.correct1+' – '+G.correct2) : (winner===1?G.correct1:G.correct2)+' pts');
+  ['rrN1a','rrN1b'].forEach(id=>document.getElementById(id).textContent='ANSWER');
+  ['rrN2a','rrN2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? '🔒 BOTH LOCKED OUT' : G.solvedFromMemory ? '🧠 FROM MEMORY' : wName.toUpperCase());
 
   show('result');
 
@@ -37,8 +37,8 @@ function showFinal(){
 
   const trophy1 = winPlayer===1?'🏆':winPlayer===2?'💔':'🤝';
   const trophy2 = winPlayer===2?'🏆':winPlayer===1?'💔':'🤝';
-  const rl1 = winPlayer===1?{t:'الفائز',c:'win'}:winPlayer===2?{t:'الخاسر',c:'lose'}:{t:'تعادل',c:'win'};
-  const rl2 = winPlayer===2?{t:'الفائز',c:'win'}:winPlayer===1?{t:'الخاسر',c:'lose'}:{t:'تعادل',c:'win'};
+  const rl1 = winPlayer===1?{t:'WINNER',c:'win'}:winPlayer===2?{t:'LOSER',c:'lose'}:{t:'TIE',c:'win'};
+  const rl2 = winPlayer===2?{t:'WINNER',c:'win'}:winPlayer===1?{t:'LOSER',c:'lose'}:{t:'TIE',c:'win'};
 
   document.getElementById('finTr1').textContent=trophy1;
   document.getElementById('finTr2').textContent=trophy2;
@@ -49,24 +49,24 @@ function showFinal(){
   const rl1el=document.getElementById('finRL1'); rl1el.textContent=rl1.t; rl1el.className='fin-result-label '+rl1.c;
   const rl2el=document.getElementById('finRL2'); rl2el.textContent=rl2.t; rl2el.className='fin-result-label '+rl2.c;
 
-  const fmtMs=ms=>ms==null?'—':(ms/1000).toFixed(1)+' ث';
+  const fmtMs=ms=>ms==null?'—':(ms/1000).toFixed(1)+'s';
 
   // Score is the headline stat; reaction time is revealed here for the
   // first time, as a secondary "how you played" stat, not the win condition.
   const gridHTML=(pClass,score,wrong,b,a)=>`
     <div class="stat-box ${pClass}">
-      <div class="sv">${score}</div><div class="sk">صحيحة</div>
+      <div class="sv">${score}</div><div class="sk">CORRECT</div>
     </div>
     <div class="stat-box ${pClass}">
-      <div class="sv">${wrong}</div><div class="sk">خاطئة</div>
+      <div class="sv">${wrong}</div><div class="sk">WRONG</div>
     </div>
     <div class="stat-box ${pClass}">
       <div class="sv" style="font-size:16px">${fmtMs(b)}</div>
-      <div class="sk">أسرع وقت</div>
+      <div class="sk">BEST RT</div>
     </div>
     <div class="stat-box ${pClass}">
       <div class="sv" style="font-size:16px">${fmtMs(a)}</div>
-      <div class="sk">متوسط الوقت</div>
+      <div class="sk">AVG RT</div>
     </div>`;
 
   document.getElementById('finGrid1').innerHTML=gridHTML('p1',G.correct1,G.wrongTotal1,best1,avg1);
@@ -77,15 +77,15 @@ function showFinal(){
   if(G.correct1!==G.correct2){
     const fName=G.correct1>G.correct2?G.p1:G.p2;
     const fScore=Math.max(G.correct1,G.correct2), sScore=Math.min(G.correct1,G.correct2);
-    vTxt=`فاز <strong>${fName}</strong> بنتيجة <strong>${fScore}–${sScore}</strong>.`;
+    vTxt=`<strong>${fName}</strong> took the match <strong>${fScore}–${sScore}</strong> on correct answers.`;
   } else {
-    vTxt=`تعادل <strong>${G.correct1}–${G.correct2}</strong>.`;
+    vTxt=`Dead even at <strong>${G.correct1}–${G.correct2}</strong> — call it a draw.`;
   }
   if(avg1!=null && avg2!=null){
     const rtName=avg1<avg2?G.p1:G.p2;
-    vTxt+=` وكان <strong>${rtName}</strong> أسرع في المتوسط.`;
+    vTxt+=` <strong>${rtName}</strong> answered faster on average (${fmtMs(Math.min(avg1,avg2))} vs ${fmtMs(Math.max(avg1,avg2))}), for what it's worth.`;
   }
-  document.getElementById('finVerdict').innerHTML=`<div class="vt">⚡ الخلاصة</div><div class="vb">${vTxt}</div>`;
+  document.getElementById('finVerdict').innerHTML=`<div class="vt">⚡ FINAL BREAKDOWN</div><div class="vb">${vTxt}</div>`;
 
   // Style winner/loser halves
   const h1=document.getElementById('finHalf1'), h2=document.getElementById('finHalf2');

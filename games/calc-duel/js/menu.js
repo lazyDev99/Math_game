@@ -15,6 +15,16 @@ function saveNames(){
 }
 loadNames();
 
+// ── DARK MODE ────────────────────────────────────────
+const darkToggle=document.getElementById('darkToggle');
+function applyDark(on){
+  document.body.classList.toggle('dark',on);
+  darkToggle.textContent=on?'☀️':'🌙';
+  localStorage.setItem('calcduel_dark',on?'1':'0');
+}
+applyDark(localStorage.getItem('calcduel_dark')==='1');
+darkToggle.addEventListener('click',()=>applyDark(!document.body.classList.contains('dark')));
+
 // ── ABOUT MODAL ──────────────────────────────────────
 const aboutModal=document.getElementById('aboutModal');
 document.getElementById('aboutBtn').addEventListener('click',()=>aboutModal.classList.add('open'));
@@ -28,9 +38,9 @@ const modeComplexBtn=document.getElementById('modeComplexBtn');
 const modeBlackoutBtn=document.getElementById('modeBlackoutBtn');
 const modeDesc=document.getElementById('modeDesc');
 const MODE_DESCRIPTIONS={
-  normal:'حساب ومضروب وجبر وكسور. تبدأ بلطف ثم تتدرج.',
-  complex:'أسئلة متعددة الخطوات وإجابات متقاربة جدًا.',
-  blackout:'أصعب، ويختفي السؤال في جولة من كل جولتين.'
+  normal:'Arithmetic, factorials, algebra and fractions. Starts gentle, ramps up.',
+  complex:'Multi-step questions with close answers.',
+  blackout:'The hardest: every other round the question vanishes mid-solve.'
 };
 function setMode(m){
   mode=m;
@@ -53,10 +63,12 @@ const cpuDiffDesc=document.getElementById('cpuDiffDesc');
 const name2Input=document.getElementById('name2');
 const name2Wrap=document.getElementById('name2Wrap');
 const diffBtns={ below:document.getElementById('diffEasyBtn'), average:document.getElementById('diffMediumBtn'), above:document.getElementById('diffHardBtn'), elite:document.getElementById('diffEliteBtn') };
-const CPU_LABEL={ below:'🤖 مبتدئ', average:'🤖 متوسط', above:'🤖 قوي', elite:'🤖 خبير' };
+const CPU_LABEL={ below:'🤖 CPU (Below Avg)', average:'🤖 CPU (Average)', above:'🤖 CPU (Above Avg)', elite:'🤖 CPU (Elite)' };
 const CPU_DIFF_DESC={
-  below:'أبطأ وأكثر خطأً من اللاعب العادي.', average:'تقدير لأداء لاعب عادي، وليس بيانات مقاسة.',
-  above:'أسرع وأدق بكثير.', elite:'سريع جدًا ونادرًا ما يخطئ (تقدير).'
+  below:'Slower to answer and more error-prone than a typical player.',
+  average:"My best estimate of a typical player's speed and accuracy on this game, reasoned from arithmetic-cognition research — not measured data.",
+  above:'Faster and considerably more accurate than a typical player.',
+  elite:"My estimate of roughly 99th-percentile performance on this game — very fast, rarely wrong. Same reasoning as Average, pushed to a plausible human ceiling — still not measured data."
 };
 
 function setOpponent(o){
@@ -67,7 +79,7 @@ function setOpponent(o){
   cpuDiffDesc.classList.toggle('show',o==='cpu');
   name2Wrap.classList.toggle('cpu-locked',o==='cpu');
   name2Input.disabled = (o==='cpu');
-  name2Input.placeholder = o==='cpu' ? CPU_LABEL[cpuDifficulty] : 'اللاعب الأحمر';
+  name2Input.placeholder = o==='cpu' ? CPU_LABEL[cpuDifficulty] : 'Red Player';
   if(o==='cpu') name2Input.value='';
 }
 function setCpuDifficulty(d){
@@ -96,7 +108,7 @@ wordBtns.forEach((b,i)=>b.addEventListener('click',()=>{ useWords=!!i; wordBtns.
 // ── START ────────────────────────────────────────────
 document.getElementById('startBtn').addEventListener('click',()=>{
   saveNames();
-  const humanName=document.getElementById('name1').value.trim()||'اللاعب الأزرق';
+  const humanName=document.getElementById('name1').value.trim()||'Blue Player';
   const isCPU = opponent==='cpu';
   let n1, n2;
   if(isCPU){
@@ -104,7 +116,7 @@ document.getElementById('startBtn').addEventListener('click',()=>{
     n2 = humanName;                 // the solo human always ends up as P2 — the near/normal half, readable without flipping the phone
   } else {
     n1 = humanName;
-    n2 = document.getElementById('name2').value.trim()||'اللاعب الأحمر';
+    n2 = document.getElementById('name2').value.trim()||'Red Player';
   }
   G=freshState(n1,n2,rounds,mode,isCPU,cpuDifficulty,useWords);
   countdown(()=>nextRound());
@@ -125,7 +137,7 @@ function countdown(cb){
   set(n);
   const iv=setInterval(()=>{
     n--;
-    if(n===0){ set('هيا!',true); clearInterval(iv); setTimeout(cb,580); }
+    if(n===0){ set('GO!',true); clearInterval(iv); setTimeout(cb,580); }
     else set(n);
   },750);
 }

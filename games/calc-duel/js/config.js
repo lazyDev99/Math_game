@@ -1,6 +1,6 @@
 // ── CONFIG ──────────────────────────────────────────
 const BETWEEN_MS    = 1600;   // pause between rounds
-const NUM_CHOICES   = 6;      // multiple-choice options per question
+const NUM_CHOICES   = 5;      // multiple-choice options per question
 
 // Freeze penalty for a wrong answer: escalates every wrong answer across
 // the whole match (not per-round). 3s, 5s, 7s, 9s...

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>CALC DUEL — 1v1 Math Duel</title>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Playpen+Sans+Arabic:wght@400;700&family=Bebas+Neue&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/css/base.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="chalk.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 
@@ -18,36 +19,37 @@
 <!-- TITLE -->
 <div class="screen" id="titleScreen">
   <div class="title-grid"></div>
-  <a class="hub-link" href="../../index.html">الألعاب</a>
+  <a class="hub-link" href="../../index.html">← Games</a>
+  <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
   <div class="title-content">
     <div class="title-eyebrow">1v1 · Math Duel</div>
     <div class="title-word">CALC <em>D</em>UEL</div>
-    <div class="title-tagline">مبارزة الحساب: حل أسرع ولا تخمّن</div>
+    <div class="title-tagline">Solve Faster · Don't Guess · Win</div>
     <div class="opp-row">
       <div class="mode-ctrl">
-        <button class="mode-btn active" id="oppFriendBtn">👥 صديق</button>
-        <button class="mode-btn" id="oppCpuBtn">🤖 الحاسوب</button>
+        <button class="mode-btn active" id="oppFriendBtn">👥 Friend</button>
+        <button class="mode-btn" id="oppCpuBtn">🤖 CPU</button>
       </div>
       <div class="cpu-diff-ctrl" id="cpuDiffCtrl">
-        <button class="cpu-diff-btn" id="diffEasyBtn">مبتدئ</button>
-        <button class="cpu-diff-btn active" id="diffMediumBtn">متوسط</button>
-        <button class="cpu-diff-btn" id="diffHardBtn">قوي</button>
-        <button class="cpu-diff-btn" id="diffEliteBtn">خبير</button>
+        <button class="cpu-diff-btn" id="diffEasyBtn">Below Avg</button>
+        <button class="cpu-diff-btn active" id="diffMediumBtn">Average</button>
+        <button class="cpu-diff-btn" id="diffHardBtn">Above Avg</button>
+        <button class="cpu-diff-btn" id="diffEliteBtn">Elite</button>
       </div>
-      <div class="cpu-diff-desc" id="cpuDiffDesc">تقدير لأداء لاعب عادي، وليس بيانات مقاسة.</div>
+      <div class="cpu-diff-desc" id="cpuDiffDesc">My best estimate of a typical player's speed and accuracy on this game, reasoned from arithmetic-cognition research — not measured data.</div>
     </div>
     <div class="names-row">
       <div class="name-wrap">
         <div class="name-color-bar p1"></div>
-        <input class="name-input" id="name1" type="text" placeholder="اللاعب الأزرق" maxlength="10">
+        <input class="name-input" id="name1" type="text" placeholder="Blue Player" maxlength="10">
       </div>
       <div class="name-wrap" id="name2Wrap">
         <div class="name-color-bar p2"></div>
-        <input class="name-input" id="name2" type="text" placeholder="اللاعب الأحمر" maxlength="10">
+        <input class="name-input" id="name2" type="text" placeholder="Red Player" maxlength="10">
       </div>
     </div>
     <div class="rounds-row">
-      <span class="rounds-label">عدد الجولات</span>
+      <span class="rounds-label">Rounds</span>
       <div class="rounds-ctrl">
         <button class="rounds-btn" id="rMinus">−</button>
         <div class="rounds-divider"></div>
@@ -58,32 +60,79 @@
     </div>
     <div class="mode-row">
       <div class="mode-ctrl">
-        <button class="mode-btn active" id="modeNormalBtn">عادي</button>
-        <button class="mode-btn" id="modeComplexBtn">صعب</button>
-        <button class="mode-btn" id="modeBlackoutBtn">تعتيم</button>
+        <button class="mode-btn active" id="modeNormalBtn">Normal</button>
+        <button class="mode-btn" id="modeComplexBtn">Complex</button>
+        <button class="mode-btn" id="modeBlackoutBtn">Blackout</button>
       </div>
-      <div class="mode-desc" id="modeDesc">حساب ومضروب وجبر وكسور. تبدأ بلطف ثم تتدرج.</div>
+      <div class="mode-desc" id="modeDesc">Arithmetic, factorials, algebra and fractions. Starts gentle, ramps up.</div>
     </div>
     <div class="mode-row"><div class="mode-ctrl">
-      <button class="mode-btn active" id="wordsOffBtn">بدون مسائل</button>
-      <button class="mode-btn" id="wordsOnBtn">مع مسائل لفظية</button>
+      <button class="mode-btn active" id="wordsOffBtn">No word problems</button>
+      <button class="mode-btn" id="wordsOnBtn">Arabic word problems</button>
     </div></div>
-    <button class="start-btn" id="startBtn">ابدأ المبارزة</button>
+    <button class="start-btn" id="startBtn">▶ START DUEL</button>
   </div>
-  <button class="about-btn" id="aboutBtn">طريقة اللعب</button>
+  <button class="about-btn" id="aboutBtn">About & Instructions</button>
 </div>
 
 <!-- ABOUT MODAL -->
 <div class="modal-backdrop" id="aboutModal">
   <div class="modal-box">
-    <div class="modal-title">طريقة اللعب</div>
-    <ul>
-      <li>ضعا الهاتف مسطحًا بينكما، كل لاعب في جهة.</li>
-      <li>يظهر السؤال للاثنين معًا، وأول إجابة صحيحة تكسب النقطة.</li>
-      <li>الإجابة الخاطئة تجمّدك لفترة تتناسب مع صعوبة السؤال، وتتضاعف إن كانت تخمينًا سريعًا. الخطأ الثاني يقصيك من الجولة.</li>
-      <li><strong>عادي:</strong> أسئلة سهلة تتدرج. <strong>صعب:</strong> أسئلة متعددة الخطوات. <strong>تعتيم:</strong> أصعب، ويختفي السؤال أحيانًا فتحل من الذاكرة.</li>
-    </ul>
-    <button class="modal-close" id="modalClose">فهمت</button>
+    <div class="modal-title">CALC DUEL</div>
+    <span class="modal-tag">1v1 Math Duel</span>
+
+    <div class="modal-section">
+      <h3>What is this?</h3>
+      <p>CALC DUEL is a two-player math duel on one phone. Both players see the same equation at the same instant. First correct answer takes the round — but a wrong guess freezes your side of the screen, so guessing costs you far more than it saves.</p>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-section">
+      <h3>How to play</h3>
+      <ul>
+        <li>Rest the phone flat between two players, one on each end.</li>
+        <li>A question appears on both sides at once, with five possible answers — all very close to each other, so only the exact answer is safe.</li>
+        <li>Whoever taps the correct answer first wins that round's point.</li>
+        <li>The round ends the instant either player answers correctly — even if the other player is frozen. If both players get locked out, nobody scores.</li>
+      </ul>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-section">
+      <h3>The freeze penalty</h3>
+      <ul>
+        <li>A wrong answer freezes your side of the screen — no tapping until it thaws.</li>
+        <li>The freeze is about as long as that question normally takes to solve, so harder questions freeze you longer.</li>
+        <li>Answer wrong in the first quarter of that time and it counts as a guess: the freeze doubles.</li>
+        <li>You get two tries per round. A second wrong answer locks you out until the next round.</li>
+      </ul>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-section">
+      <h3>Game modes</h3>
+      <ul>
+        <li><strong>Normal</strong> — one-step problems that ramp up as you go.</li>
+        <li><strong>Complex</strong> — multi-step algebra, fractions and expressions from round one.</li>
+        <li><strong>Blackout</strong> — same as Complex, plus the equation vanishes mid-round so you have to solve from memory, and a wrong guess blanks out one or two digits on your side.</li>
+      </ul>
+    </div>
+
+    <div class="modal-divider"></div>
+
+    <div class="modal-section">
+      <h3>Scoring</h3>
+      <ul>
+        <li>Most correct answers across all rounds wins the match.</li>
+        <li>Questions get harder as the match goes on. With word problems on, they make up about 35% of rounds; the other types share the rest evenly. Fraction answers are always in lowest terms.</li>
+        <li>Reaction times are tracked quietly and revealed at the end, alongside the final score.</li>
+      </ul>
+    </div>
+
+    <button class="modal-close" id="modalClose">Got it — Let's Play</button>
   </div>
 </div>
 
@@ -91,12 +140,12 @@
 <div class="screen hidden" id="countdownScreen">
   <div class="cd-half top">
     <div class="cd-num" id="cdN1">3</div>
-    <div class="cd-sub">استعد</div>
+    <div class="cd-sub">GET READY</div>
   </div>
   <div class="cd-divider"></div>
   <div class="cd-half">
     <div class="cd-num" id="cdN2">3</div>
-    <div class="cd-sub">استعد</div>
+    <div class="cd-sub">GET READY</div>
   </div>
 </div>
 
@@ -106,7 +155,7 @@
   <div class="player-half p1">
     <div class="half-header">
       <span class="half-name p1" id="gName1">—</span>
-      <span class="half-round" id="gRound1">الجولة 1</span>
+      <span class="half-round" id="gRound1">Round 1</span>
       <span class="half-score p1" id="gScore1">—</span>
     </div>
     <div class="stim-card" id="stim1">
@@ -117,7 +166,7 @@
       <div class="done-overlay p1bg" id="done1">✓</div>
       <div class="blackout-mask">
         <div class="blackout-mask-icon">🧠</div>
-        <div class="blackout-mask-label">تذكّر</div>
+        <div class="blackout-mask-label">Recall it</div>
       </div>
     </div>
     <div class="answer-row-wrap" id="rowWrap1">
@@ -125,16 +174,16 @@
       <div class="freeze-overlay" id="freezeOv1">
         <div class="freeze-ic">❄️</div>
         <div class="freeze-sec" id="freezeSec1">5.0s</div>
-        <div class="freeze-label">مجمّد</div>
+        <div class="freeze-label">Frozen</div>
       </div>
-      <div class="cpu-thinking" id="cpuThinking1">🤖 يفكّر…</div>
+      <div class="cpu-thinking" id="cpuThinking1">🤖 thinking…</div>
     </div>
-    <div class="first-hint" id="hint1">اضغط على الإجابة الصحيحة بسرعة</div>
+    <div class="first-hint" id="hint1">Tap the right answer — fast!</div>
   </div>
 
   <!-- Center strip -->
   <div class="center-strip">
-    <div class="mode-badge" id="modeBadge">المستوى الصعب</div>
+    <div class="mode-badge" id="modeBadge">COMPLEX MODE</div>
     <div class="streak-row" id="streakRow"></div>
   </div>
 
@@ -142,7 +191,7 @@
   <div class="player-half p2">
     <div class="half-header">
       <span class="half-score p2" id="gScore2">—</span>
-      <span class="half-round" id="gRound2">الجولة 1</span>
+      <span class="half-round" id="gRound2">Round 1</span>
       <span class="half-name p2" id="gName2">—</span>
     </div>
     <div class="stim-card" id="stim2">
@@ -153,7 +202,7 @@
       <div class="done-overlay p2bg" id="done2">✓</div>
       <div class="blackout-mask">
         <div class="blackout-mask-icon">🧠</div>
-        <div class="blackout-mask-label">تذكّر</div>
+        <div class="blackout-mask-label">Recall it</div>
       </div>
     </div>
     <div class="answer-row-wrap" id="rowWrap2">
@@ -161,31 +210,31 @@
       <div class="freeze-overlay" id="freezeOv2">
         <div class="freeze-ic">❄️</div>
         <div class="freeze-sec" id="freezeSec2">5.0s</div>
-        <div class="freeze-label">مجمّد</div>
+        <div class="freeze-label">Frozen</div>
       </div>
     </div>
-    <div class="first-hint" id="hint2">اضغط على الإجابة الصحيحة بسرعة</div>
+    <div class="first-hint" id="hint2">Tap the right answer — fast!</div>
   </div>
 </div>
 
-<!-- نتيجة الجولة (auto-advances, no button) -->
+<!-- ROUND RESULT (auto-advances, no button) -->
 <div class="screen hidden" id="roundResult">
   <div class="rr-half top">
-    <div class="rr-label">نتيجة الجولة</div>
+    <div class="rr-label">ROUND RESULT</div>
     <div class="rr-winner" id="rrW1">—</div>
     <div class="rr-times">
       <div class="rr-box p1"><div class="n" id="rrT1a">—</div><div class="l" id="rrN1a">—</div></div>
-      <div class="rr-vs">ضد</div>
+      <div class="rr-vs">VS</div>
       <div class="rr-box p2"><div class="n" id="rrT2a">—</div><div class="l" id="rrN2a">—</div></div>
     </div>
   </div>
   <div class="cd-divider"></div>
   <div class="rr-half">
-    <div class="rr-label">نتيجة الجولة</div>
+    <div class="rr-label">ROUND RESULT</div>
     <div class="rr-winner" id="rrW2">—</div>
     <div class="rr-times">
       <div class="rr-box p1"><div class="n" id="rrT1b">—</div><div class="l" id="rrN1b">—</div></div>
-      <div class="rr-vs">ضد</div>
+      <div class="rr-vs">VS</div>
       <div class="rr-box p2"><div class="n" id="rrT2b">—</div><div class="l" id="rrN2b">—</div></div>
     </div>
   </div>
@@ -209,7 +258,7 @@
     <div id="catTable2"></div>
     <div class="verdict-box" id="finVerdict"></div>
   </div>
-  <button class="play-again-btn" id="againBtn">العب مجددًا</button>
+  <button class="play-again-btn" id="againBtn">PLAY AGAIN ↺</button>
 </div>
 
 <script src="../../shared/js/utils.js"></script>

@@ -10,13 +10,13 @@ function nextRound(){
   G.roundGuesses1=0; G.roundGuesses2=0; G.lockedOut1=false; G.lockedOut2=false;
   refreshFreezeVisuals(1); refreshFreezeVisuals(2);
 
-  const txt=`الجولة ${G.round} / ${G.total}`;
+  const txt=`ROUND ${G.round} / ${G.total}`;
   document.getElementById('gRound1').textContent=txt;
   document.getElementById('gRound2').textContent=txt;
   document.getElementById('gName1').textContent=G.p1;
   document.getElementById('gName2').textContent=G.p2;
   document.getElementById('modeBadge').classList.toggle('show',G.mode!=='normal');
-  document.getElementById('modeBadge').textContent = G.mode==='blackout' ? 'مستوى التعتيم' : 'المستوى الصعب';
+  document.getElementById('modeBadge').textContent = G.mode==='blackout' ? 'BLACKOUT MODE' : 'COMPLEX MODE';
   updateScoreDisplay();
   updateStreak();
 

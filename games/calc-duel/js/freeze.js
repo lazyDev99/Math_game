@@ -34,10 +34,10 @@ function refreshFreezeVisuals(player){
     const locked = player===1 ? G.lockedOut1 : G.lockedOut2;
     if(locked){
       overlay.classList.add('show'); wrap.classList.add('frozen'); row.style.pointerEvents='none';
-      ic.textContent='🔒'; label.textContent='🚫'; lab.textContent='خارج الجولة';
+      ic.textContent='🔒'; label.textContent='OUT'; lab.textContent='Locked out';
       return;
     }
-    ic.textContent='❄️'; lab.textContent='مجمّد';
+    ic.textContent='❄️'; lab.textContent='Frozen';
     const until = player===1 ? G.frozenUntil1 : G.frozenUntil2;
     const remain = until - performance.now();
     if(remain<=0){
@@ -50,7 +50,7 @@ function refreshFreezeVisuals(player){
     overlay.classList.add('show');
     wrap.classList.add('frozen');
     row.style.pointerEvents='none';
-    label.textContent=(remain/1000).toFixed(1)+' ث';
+    label.textContent=(remain/1000).toFixed(1)+'s';
   };
   tick();
   G[iv]=setInterval(tick,100);

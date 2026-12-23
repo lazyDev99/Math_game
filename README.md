@@ -14,4 +14,4 @@ Scripts are plain globals: load order in the game's index.html matters (menu.js 
 Adding a game: create games/<name>/, link ../../shared/, add a card to the root index.html,
 and prefix localStorage keys with the game name.
 
-Word problems: games/calc-duel/js/questions/words.js. Theme: chalk.css.
+Word problems: games/calc-duel/js/questions/words.js. Layout additions: extra.css.
