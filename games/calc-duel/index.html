@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>CALC DUEL — 1v1 Math Duel</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Playpen+Sans+Arabic:wght@400;700&family=Bebas+Neue&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/css/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="chalk.css">
+</head>
+<body>
+
+
+<div class="pen-overlay p1o" id="penO1"></div>
+<div class="pen-overlay p2o" id="penO2"></div>
+
+<!-- TITLE -->
+<div class="screen" id="titleScreen">
+  <div class="title-grid"></div>
+  <a class="hub-link" href="../../index.html">الألعاب</a>
+  <div class="title-content">
+    <div class="title-eyebrow">1v1 · Math Duel</div>
+    <div class="title-word">CALC <em>D</em>UEL</div>
+    <div class="title-tagline">مبارزة الحساب: حل أسرع ولا تخمّن</div>
+    <div class="opp-row">
+      <div class="mode-ctrl">
+        <button class="mode-btn active" id="oppFriendBtn">👥 صديق</button>
+        <button class="mode-btn" id="oppCpuBtn">🤖 الحاسوب</button>
+      </div>
+      <div class="cpu-diff-ctrl" id="cpuDiffCtrl">
+        <button class="cpu-diff-btn" id="diffEasyBtn">مبتدئ</button>
+        <button class="cpu-diff-btn active" id="diffMediumBtn">متوسط</button>
+        <button class="cpu-diff-btn" id="diffHardBtn">قوي</button>
+        <button class="cpu-diff-btn" id="diffEliteBtn">خبير</button>
+      </div>
+      <div class="cpu-diff-desc" id="cpuDiffDesc">تقدير لأداء لاعب عادي، وليس بيانات مقاسة.</div>
+    </div>
+    <div class="names-row">
+      <div class="name-wrap">
+        <div class="name-color-bar p1"></div>
+        <input class="name-input" id="name1" type="text" placeholder="اللاعب الأزرق" maxlength="10">
+      </div>
+      <div class="name-wrap" id="name2Wrap">
+        <div class="name-color-bar p2"></div>
+        <input class="name-input" id="name2" type="text" placeholder="اللاعب الأحمر" maxlength="10">
+      </div>
+    </div>
+    <div class="rounds-row">
+      <span class="rounds-label">عدد الجولات</span>
+      <div class="rounds-ctrl">
+        <button class="rounds-btn" id="rMinus">−</button>
+        <div class="rounds-divider"></div>
+        <div class="rounds-val" id="rVal">10</div>
+        <div class="rounds-divider"></div>
+        <button class="rounds-btn" id="rPlus">+</button>
+      </div>
+    </div>
+    <div class="mode-row">
+      <div class="mode-ctrl">
+        <button class="mode-btn active" id="modeNormalBtn">عادي</button>
+        <button class="mode-btn" id="modeComplexBtn">صعب</button>
+        <button class="mode-btn" id="modeBlackoutBtn">تعتيم</button>
+      </div>
+      <div class="mode-desc" id="modeDesc">حساب ومضروب وجبر وكسور. تبدأ بلطف ثم تتدرج.</div>
+    </div>
+    <div class="mode-row"><div class="mode-ctrl">
+      <button class="mode-btn active" id="wordsOffBtn">بدون مسائل</button>
+      <button class="mode-btn" id="wordsOnBtn">مع مسائل لفظية</button>
+    </div></div>
+    <button class="start-btn" id="startBtn">ابدأ المبارزة</button>
+  </div>
+  <button class="about-btn" id="aboutBtn">طريقة اللعب</button>
+</div>
+
+<!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="aboutModal">
+  <div class="modal-box">
+    <div class="modal-title">طريقة اللعب</div>
+    <ul>
+      <li>ضعا الهاتف مسطحًا بينكما، كل لاعب في جهة.</li>
+      <li>يظهر السؤال للاثنين معًا، وأول إجابة صحيحة تكسب النقطة.</li>
+      <li>الإجابة الخاطئة تجمّدك لفترة تتناسب مع صعوبة السؤال، وتتضاعف إن كانت تخمينًا سريعًا. الخطأ الثاني يقصيك من الجولة.</li>
+      <li><strong>عادي:</strong> أسئلة سهلة تتدرج. <strong>صعب:</strong> أسئلة متعددة الخطوات. <strong>تعتيم:</strong> أصعب، ويختفي السؤال أحيانًا فتحل من الذاكرة.</li>
+    </ul>
+    <button class="modal-close" id="modalClose">فهمت</button>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="screen hidden" id="countdownScreen">
+  <div class="cd-half top">
+    <div class="cd-num" id="cdN1">3</div>
+    <div class="cd-sub">استعد</div>
+  </div>
+  <div class="cd-divider"></div>
+  <div class="cd-half">
+    <div class="cd-num" id="cdN2">3</div>
+    <div class="cd-sub">استعد</div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen hidden" id="gameScreen">
+  <!-- P1 half (rotated, far — blue) -->
+  <div class="player-half p1">
+    <div class="half-header">
+      <span class="half-name p1" id="gName1">—</span>
+      <span class="half-round" id="gRound1">الجولة 1</span>
+      <span class="half-score p1" id="gScore1">—</span>
+    </div>
+    <div class="stim-card" id="stim1">
+      <div class="stim-question" id="sQ1"></div>
+      <div class="stim-symbol" id="sSym1">?</div>
+      <div class="stim-hint" id="sHint1"></div>
+      <div class="hitstop-flash" id="flash1"></div>
+      <div class="done-overlay p1bg" id="done1">✓</div>
+      <div class="blackout-mask">
+        <div class="blackout-mask-icon">🧠</div>
+        <div class="blackout-mask-label">تذكّر</div>
+      </div>
+    </div>
+    <div class="answer-row-wrap" id="rowWrap1">
+      <div class="answer-row" id="btns1"></div>
+      <div class="freeze-overlay" id="freezeOv1">
+        <div class="freeze-ic">❄️</div>
+        <div class="freeze-sec" id="freezeSec1">5.0s</div>
+        <div class="freeze-label">مجمّد</div>
+      </div>
+      <div class="cpu-thinking" id="cpuThinking1">🤖 يفكّر…</div>
+    </div>
+    <div class="first-hint" id="hint1">اضغط على الإجابة الصحيحة بسرعة</div>
+  </div>
+
+  <!-- Center strip -->
+  <div class="center-strip">
+    <div class="mode-badge" id="modeBadge">المستوى الصعب</div>
+    <div class="streak-row" id="streakRow"></div>
+  </div>
+
+  <!-- P2 half (upright, near — red) -->
+  <div class="player-half p2">
+    <div class="half-header">
+      <span class="half-score p2" id="gScore2">—</span>
+      <span class="half-round" id="gRound2">الجولة 1</span>
+      <span class="half-name p2" id="gName2">—</span>
+    </div>
+    <div class="stim-card" id="stim2">
+      <div class="stim-question" id="sQ2"></div>
+      <div class="stim-symbol" id="sSym2">?</div>
+      <div class="stim-hint" id="sHint2"></div>
+      <div class="hitstop-flash" id="flash2"></div>
+      <div class="done-overlay p2bg" id="done2">✓</div>
+      <div class="blackout-mask">
+        <div class="blackout-mask-icon">🧠</div>
+        <div class="blackout-mask-label">تذكّر</div>
+      </div>
+    </div>
+    <div class="answer-row-wrap" id="rowWrap2">
+      <div class="answer-row" id="btns2"></div>
+      <div class="freeze-overlay" id="freezeOv2">
+        <div class="freeze-ic">❄️</div>
+        <div class="freeze-sec" id="freezeSec2">5.0s</div>
+        <div class="freeze-label">مجمّد</div>
+      </div>
+    </div>
+    <div class="first-hint" id="hint2">اضغط على الإجابة الصحيحة بسرعة</div>
+  </div>
+</div>
+
+<!-- نتيجة الجولة (auto-advances, no button) -->
+<div class="screen hidden" id="roundResult">
+  <div class="rr-half top">
+    <div class="rr-label">نتيجة الجولة</div>
+    <div class="rr-winner" id="rrW1">—</div>
+    <div class="rr-times">
+      <div class="rr-box p1"><div class="n" id="rrT1a">—</div><div class="l" id="rrN1a">—</div></div>
+      <div class="rr-vs">ضد</div>
+      <div class="rr-box p2"><div class="n" id="rrT2a">—</div><div class="l" id="rrN2a">—</div></div>
+    </div>
+  </div>
+  <div class="cd-divider"></div>
+  <div class="rr-half">
+    <div class="rr-label">نتيجة الجولة</div>
+    <div class="rr-winner" id="rrW2">—</div>
+    <div class="rr-times">
+      <div class="rr-box p1"><div class="n" id="rrT1b">—</div><div class="l" id="rrN1b">—</div></div>
+      <div class="rr-vs">ضد</div>
+      <div class="rr-box p2"><div class="n" id="rrT2b">—</div><div class="l" id="rrN2b">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen hidden" id="finalScreen">
+  <div class="fin-half top" id="finHalf1">
+    <div class="fin-trophy" id="finTr1">🏆</div>
+    <div class="fin-result-label" id="finRL1">—</div>
+    <div class="fin-winner" id="finW1">—</div>
+    <div class="stat-grid" id="finGrid1"></div>
+    <div id="catTable1"></div>
+  </div>
+  <div class="cd-divider"></div>
+  <div class="fin-half" id="finHalf2">
+    <div class="fin-trophy" id="finTr2">🏆</div>
+    <div class="fin-result-label" id="finRL2">—</div>
+    <div class="fin-winner" id="finW2">—</div>
+    <div class="stat-grid" id="finGrid2"></div>
+    <div id="catTable2"></div>
+    <div class="verdict-box" id="finVerdict"></div>
+  </div>
+  <button class="play-again-btn" id="againBtn">العب مجددًا</button>
+</div>
+
+<script src="../../shared/js/utils.js"></script>
+<script src="../../shared/js/audio.js"></script>
+<script src="../../shared/js/fx.js"></script>
+<script src="js/config.js"></script>
+<script src="js/questions/choices.js"></script>
+<script src="js/questions/classic.js"></script>
+<script src="js/questions/words.js"></script>
+<script src="js/questions/algebra.js"></script>
+<script src="js/questions/fraction.js"></script>
+<script src="js/questions/plan.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/blackout.js"></script>
+<script src="js/freeze.js"></script>
+<script src="js/round.js"></script>
+<script src="js/cpu.js"></script>
+<script src="js/tap.js"></script>
+<script src="js/results.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>
