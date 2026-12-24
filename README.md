@@ -9,7 +9,7 @@ No build step: open index.html or serve the folder (e.g. GitHub Pages).
       js/questions/     one file per question family + round plan
       js/               config, state, round flow, input, CPU, results, menu
 
-Scripts are plain globals: load order in the game's index.html matters (menu.js last).
+Scripts are plain globals: load order in the game's index.html matters (menu.js, then history.js, last).
 
 Adding a game: create games/<name>/, link ../../shared/, add a card to the root index.html,
 and prefix localStorage keys with the game name.

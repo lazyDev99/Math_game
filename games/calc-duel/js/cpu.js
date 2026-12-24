@@ -14,15 +14,12 @@
 //   - un-parenthesized order-of-operations (e.g. "a + b × c") is a well
 //     known common error source for people who don't routinely apply
 //     precedence rules, on top of just being a longer expression
-//   - factorial is a less automatic/overlearned fact for most adults
-//     than basic arithmetic, so it's treated like a mid-cost retrieval
 // This is a reasoned estimate, not measured data — see the in-app note
 // next to the difficulty picker. Below/Above Average scale around it
 // rather than being independent guesses, so all three tiers stay
 // internally consistent with each other.
 function estimateHumanPerformance(symbol){
   const opTokens = symbol.match(/[+−×÷]/g) || [];
-  const hasFactorial = /!/.test(symbol);
   const hasParens = /\(/.test(symbol);
   const hasMultDiv = /[×÷]/.test(symbol);
   const hasAddSub = /[+−]/.test(symbol);
@@ -34,7 +31,6 @@ function estimateHumanPerformance(symbol){
     opCount++;
     timeMs += (op==='×'||op==='÷') ? 1300 : 900; // mult/div facts retrieved more slowly
   });
-  if(hasFactorial){ opCount++; timeMs += 1100; }
   if(opCount>1) timeMs += (opCount-1)*1000; // serial cost of carrying an intermediate result forward
   if(needsOrderOfOps) timeMs += 1200; // extra pause to work out precedence correctly
 
@@ -42,7 +38,6 @@ function estimateHumanPerformance(symbol){
   if(opCount>1) accuracy -= (opCount-1)*0.05;
   if(hasMultDiv) accuracy -= 0.03;
   if(needsOrderOfOps) accuracy -= 0.12; // precedence mistakes are a common real error source
-  if(hasFactorial) accuracy -= 0.05;
   accuracy = Math.max(0.35, Math.min(0.97, accuracy));
 
   return { timeMs, accuracy };
@@ -68,9 +63,6 @@ function computeCpuMove(){
     : base.accuracy*tierMods.accMult;
 
   let thinkMs = base.timeMs * tierMods.thinkMult;
-
-  // Blackout mode's vanish-and-recall demand taxes the CPU a bit too.
-  if(G.mode==='blackout'){ accuracy -= 0.06; thinkMs *= 1.1; }
 
   accuracy = Math.max(0.1, Math.min(0.98, accuracy));
   // Small jitter so back-to-back rounds don't feel identical — this is NOT

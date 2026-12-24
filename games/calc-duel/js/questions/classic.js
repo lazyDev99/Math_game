@@ -4,11 +4,8 @@
 // one plain subtraction) — WHICH round gets which is randomized per match
 // via G.simpleMap so it's never predictable. Every other round draws from
 // a complex two-step pool that itself gets harder as the match goes on.
-// A factorial question shows up in roughly 3 of every 10 classic rounds, with varied
-// templates so it doesn't always land on the same couple of numbers.
 function d(){ return randInt(1,9); } // a single digit, 1-9
 
-function fact(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
 
 // Pick a single-digit dividend/divisor pair that divides evenly, e.g. 8÷2.
 function divisiblePair(){
@@ -116,72 +113,31 @@ const COMPLEX_HARD = [
 
 // Probability of drawing from the HARD half climbs as the match progresses,
 // so the complex rounds themselves ramp up in difficulty over time.
-function genEquationComplex(progress){
-  const hardChance = 0.25 + progress*0.6; // ~25% early → ~85% late
+// Three-operation forms: a few in Complex, all of Hard's arithmetic.
+const THREE_STEP = [
+  function(){ const a=d(), b=d(), c=d(), e=d(); return { text:`${a} × ${b} + ${c} × ${e}`, answer:a*b+c*e }; },
+  function(){ const a=d(), b=d(), c=d(), e=d(); return { text:`${a} × ${b} − ${c} × ${e}`, answer:a*b-c*e }; },
+  function(){ const a=d(), b=d(); let c=d(), e=d(); if(c<e) [c,e]=[e,c]; return { text:`(${a} + ${b}) × (${c} − ${e})`, answer:(a+b)*(c-e) }; },
+  function(){ const {a,b,q}=divisiblePair(); const c=d(), e=d(); return { text:`${c} × ${e} − ${a} ÷ ${b}`, answer:c*e-q }; },
+];
+// Hard only: a two-digit operand.
+const TWO_DIGIT = [
+  function(){ const a=randInt(12,29), b=randInt(3,9), c=randInt(11,49); return { text:`${a} × ${b} − ${c}`, answer:a*b-c }; },
+  function(){ const a=randInt(12,29), b=randInt(3,9), c=d(), e=d(); return { text:`${a} × ${b} + ${c} × ${e}`, answer:a*b+c*e }; },
+  function(){ const b=randInt(3,9), q=randInt(11,25), c=d(), e=d(); return { text:`${b*q} ÷ ${b} + ${c} × ${e}`, answer:q+c*e }; },
+];
+
+function genEquationComplex(progress,mode){
+  if(mode==='hard') return pick(Math.random()<0.5 ? THREE_STEP : TWO_DIGIT)();
+  if(mode==='complex' && Math.random() < 0.2+progress*0.2) return pick(THREE_STEP)();
+  const hardChance = (mode==='complex'?0.35:0.25) + progress*0.6;
   const pool = Math.random() < hardChance ? COMPLEX_HARD : COMPLEX_EASY;
   const gen = pool[randInt(0,pool.length-1)];
   return gen();
 }
 
-// Find single-digit (2-9) divisors of a factorial result, for the exact
-// "a! ÷ b" template below.
-function factorialDivisors(fa){
-  const out=[];
-  for(let n=2;n<=9;n++){ if(fa%n===0) out.push(n); }
-  return out;
-}
-
-// Varied factorial templates — argument ranges 2-6 (max 720), combined with
-// add/sub, multiply-first order-of-operations, exact division, or a second
-// smaller factorial — so it isn't always "3! ± b" or "5! ± b".
-const FACTORIAL_TEMPLATES = [
-  // a!  (bare)
-  function(a,fa){ return { text:`${a}!`, answer:fa }; },
-  // a! ± b
-  function(a,fa){
-    const b=d(); const op=Math.random()<0.5?'+':'−';
-    if(op==='−' && fa<b) return FACTORIAL_TEMPLATES[1](a,fa);
-    return { text:`${a}! ${op} ${b}`, answer: op==='+'?fa+b:fa-b };
-  },
-  // a! + b × c — order of operations, multiply first
-  function(a,fa){
-    const b=d(), c=d();
-    return { text:`${a}! + ${b} × ${c}`, answer:fa+b*c };
-  },
-  // a! − b × c — order of operations, multiply first
-  function(a,fa){
-    const b=d(), c=d();
-    return { text:`${a}! − ${b} × ${c}`, answer:fa-b*c };
-  },
-  // b × a!  (multiply the factorial itself by a small digit)
-  function(a,fa){
-    const b=randInt(2,4);
-    return { text:`${b} × ${a}!`, answer:b*fa };
-  },
-  // a! ÷ b — exact division of the factorial by one of its single-digit divisors
-  function(a,fa){
-    const divs=factorialDivisors(fa);
-    if(divs.length===0) return FACTORIAL_TEMPLATES[1](a,fa); // fallback, shouldn't happen for a>=2
-    const b=divs[randInt(0,divs.length-1)];
-    return { text:`${a}! ÷ ${b}`, answer:fa/b };
-  },
-  // a! − b!  (difference of two factorials, smaller argument second)
-  function(a,fa){
-    const b=randInt(2,Math.max(2,a-1));
-    if(b>=a) return FACTORIAL_TEMPLATES[1](a,fa); // a was already 2, can't go lower — fallback
-    return { text:`${a}! − ${b}!`, answer:fa-fact(b) };
-  },
-];
-
-function genEquationFactorial(){
-  const a=randInt(2,5); // 2..5 → up to 5!=120, still computable by hand rather than memorized
-  const fa=fact(a);
-  const template = FACTORIAL_TEMPLATES[randInt(0,FACTORIAL_TEMPLATES.length-1)];
-  return template(a,fa);
-}
-
-function genClassicQuestion(kind,progress){
-  const eq = kind==='factorial' ? genEquationFactorial() : genEquationComplex(progress);
+function genClassicQuestion(kind,progress,mode){
+  const eq = genEquationComplex(progress,mode);
   // Same close-choice builder as the other types, so the answer's rank is random.
   const answer = eq.answer;
   const W = clamp(Math.round(Math.abs(answer)*0.1),3,8);

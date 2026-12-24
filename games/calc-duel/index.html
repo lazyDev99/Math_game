@@ -62,9 +62,9 @@
       <div class="mode-ctrl">
         <button class="mode-btn active" id="modeNormalBtn">Normal</button>
         <button class="mode-btn" id="modeComplexBtn">Complex</button>
-        <button class="mode-btn" id="modeBlackoutBtn">Blackout</button>
+        <button class="mode-btn" id="modeHardBtn">Hard</button>
       </div>
-      <div class="mode-desc" id="modeDesc">Arithmetic, factorials, algebra and fractions. Starts gentle, ramps up.</div>
+      <div class="mode-desc" id="modeDesc">Arithmetic, algebra and fractions. Starts gentle, ramps up.</div>
     </div>
     <div class="mode-row"><div class="mode-ctrl">
       <button class="mode-btn active" id="wordsOffBtn">No word problems</button>
@@ -72,6 +72,7 @@
     </div></div>
     <button class="start-btn" id="startBtn">▶ START DUEL</button>
   </div>
+  <button class="about-btn" id="historyBtn">📊 Last game</button>
   <button class="about-btn" id="aboutBtn">About & Instructions</button>
 </div>
 
@@ -117,7 +118,7 @@
       <ul>
         <li><strong>Normal</strong> — one-step problems that ramp up as you go.</li>
         <li><strong>Complex</strong> — multi-step algebra, fractions and expressions from round one.</li>
-        <li><strong>Blackout</strong> — same as Complex, plus the equation vanishes mid-round so you have to solve from memory, and a wrong guess blanks out one or two digits on your side.</li>
+        <li><strong>Hard</strong> — longer expressions, two-digit numbers, the toughest algebra, fractions and word problems.</li>
       </ul>
     </div>
 
@@ -133,6 +134,15 @@
     </div>
 
     <button class="modal-close" id="modalClose">Got it — Let's Play</button>
+  </div>
+</div>
+
+<!-- HISTORY (last finished match only) -->
+<div class="screen hidden" id="historyScreen">
+  <div class="h-wrap">
+    <button class="h-back" id="historyBack">← Back</button>
+    <h2>Last game</h2>
+    <div id="historyBody"></div>
   </div>
 </div>
 
@@ -164,10 +174,6 @@
       <div class="stim-hint" id="sHint1"></div>
       <div class="hitstop-flash" id="flash1"></div>
       <div class="done-overlay p1bg" id="done1">✓</div>
-      <div class="blackout-mask">
-        <div class="blackout-mask-icon">🧠</div>
-        <div class="blackout-mask-label">Recall it</div>
-      </div>
     </div>
     <div class="answer-row-wrap" id="rowWrap1">
       <div class="answer-row" id="btns1"></div>
@@ -200,10 +206,6 @@
       <div class="stim-hint" id="sHint2"></div>
       <div class="hitstop-flash" id="flash2"></div>
       <div class="done-overlay p2bg" id="done2">✓</div>
-      <div class="blackout-mask">
-        <div class="blackout-mask-icon">🧠</div>
-        <div class="blackout-mask-label">Recall it</div>
-      </div>
     </div>
     <div class="answer-row-wrap" id="rowWrap2">
       <div class="answer-row" id="btns2"></div>
@@ -258,7 +260,10 @@
     <div id="catTable2"></div>
     <div class="verdict-box" id="finVerdict"></div>
   </div>
-  <button class="play-again-btn" id="againBtn">PLAY AGAIN ↺</button>
+  <div class="fin-actions">
+    <button class="play-again-btn" id="finStatsBtn">📊 STATS</button>
+    <button class="play-again-btn" id="againBtn">PLAY AGAIN ↺</button>
+  </div>
 </div>
 
 <script src="../../shared/js/utils.js"></script>
@@ -273,12 +278,12 @@
 <script src="js/questions/plan.js"></script>
 <script src="js/state.js"></script>
 <script src="js/render.js"></script>
-<script src="js/blackout.js"></script>
 <script src="js/freeze.js"></script>
 <script src="js/round.js"></script>
 <script src="js/cpu.js"></script>
 <script src="js/tap.js"></script>
 <script src="js/results.js"></script>
 <script src="js/menu.js"></script>
+<script src="js/history.js"></script>
 </body>
 </html>

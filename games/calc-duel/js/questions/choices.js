@@ -13,10 +13,11 @@
 //     least one wrong choice always shares each of those with the answer
 function fmtN(n){ return n<0 ? '−'+(-n) : String(n); }       // proper minus sign, matches the equations
 // Difficulty tier 0-3. Normal lives in tiers 0-2 and ramps with the match;
-// Complex and Blackout live in tiers 2-3 (awkward percentages, tougher algebra).
+// Complex lives in tiers 2-3, Hard stays at tier 3 (awkward percentages, tougher algebra).
 function pickTier(mode,progress){
   if(mode==='normal') return clamp(Math.round(progress*2 + (Math.random()-0.5)), 0, 2);
-  return clamp(Math.round(2 + progress + (Math.random()-0.5)*0.8), 2, 3);
+  if(mode==='hard') return 3;
+  return clamp(Math.round(2.25 + progress + (Math.random()-0.5)*0.8), 2, 3);
 }
 
 // Build 4 integer choices (1 answer + 3 wrong) packed tightly around `answer`.

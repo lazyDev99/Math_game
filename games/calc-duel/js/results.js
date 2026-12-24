@@ -3,6 +3,7 @@ function showRoundResult(winner){
   const wClass = winner===0 ? 'tie' : winner===1 ? 'p1' : 'p2';
 
   G.streakDots.push(winner);
+  G.log.push(G.rec);
   updateStreak();
 
   const eqText = G.stimulus.resultText || (G.stimulus.symbol + ' = ' + G.stimulus.answer);
@@ -11,7 +12,7 @@ function showRoundResult(winner){
   ['rrT1a','rrT1b'].forEach(id=>{ const el=document.getElementById(id); el.dir='auto'; setMath(el,eqText); });
   ['rrT2a','rrT2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? (G.correct1+' – '+G.correct2) : (winner===1?G.correct1:G.correct2)+' pts');
   ['rrN1a','rrN1b'].forEach(id=>document.getElementById(id).textContent='ANSWER');
-  ['rrN2a','rrN2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? '🔒 BOTH LOCKED OUT' : G.solvedFromMemory ? '🧠 FROM MEMORY' : wName.toUpperCase());
+  ['rrN2a','rrN2b'].forEach(id=>document.getElementById(id).textContent = winner===0 ? '🔒 BOTH LOCKED OUT' : wName.toUpperCase());
 
   show('result');
 
@@ -99,6 +100,7 @@ function showFinal(){
   if(catEl1) catEl1.innerHTML='';
   if(catEl2) catEl2.innerHTML='';
 
+  saveHistory();
   sndFanfare();
   show('final');
 }

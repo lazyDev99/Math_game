@@ -20,32 +20,8 @@ function tap(player, choice, btn, isCpu){
     const freezeMs = lockedNow ? 0 : freezeDurationFor(now-G.roundStart);
     if(player===1){ G.wrongTotal1++; if(lockedNow) G.lockedOut1=true; else G.frozenUntil1=now+freezeMs; }
     else { G.wrongTotal2++; if(lockedNow) G.lockedOut2=true; else G.frozenUntil2=now+freezeMs; }
+    G.rec['wrong'+player].push(Math.round(now-G.roundStart));
     refreshFreezeVisuals(player);
-
-    // Blackout mode: a wrong guess blanks out 1-2 digits on THIS player's
-    // card (never the other player's) — they now have to recall the
-    // number(s) they just saw rather than simply re-reading them. The mask
-    // is temporary: it reverts back to the real digits exactly when the
-    // freeze thaws, same as a normal "decoy" window.
-    if(G.mode==='blackout'){
-      if(player===1) G.roundWrong1++; else G.roundWrong2++;
-      const rw = player===1 ? G.roundWrong1 : G.roundWrong2;
-      const maskCount = Math.min(rw,2);
-      const sym=document.getElementById('sSym'+player);
-      setMath(sym,maskEquationText(G.stimulus.symbol,maskCount));
-      sym.style.fontSize='';
-      requestAnimationFrame(fitStimSymbols);
-
-      const rtKey='maskRevertTimer'+player;
-      if(G[rtKey]) clearTimeout(G[rtKey]); // a repeat wrong guess extends freeze — reschedule the revert to match
-      if(!lockedNow) G[rtKey]=setTimeout(()=>{   // locked out: stays masked until the round ends
-        G[rtKey]=null;
-        if(G.roundOver) return; // round already moved on — nextRound() will render the real equation fresh
-        setMath(sym,G.stimulus.symbol);
-        sym.style.fontSize='';
-        requestAnimationFrame(fitStimSymbols);
-      }, freezeMs);
-    }
 
     btn.classList.add('flash-wrong');
     setTimeout(()=>btn.classList.remove('flash-wrong'),300);
@@ -63,7 +39,7 @@ function tap(player, choice, btn, isCpu){
   const rt=now-G.roundStart;
   G.roundOver=true;
   G.roundActive=false;
-  G.solvedFromMemory = G.isBlackoutRound && G.stimPhase==='hidden';
+  G.rec.winner=player; G.rec.ms=Math.round(rt);
   if(G.cpuTimer){ clearTimeout(G.cpuTimer); G.cpuTimer=null; }
   document.getElementById('cpuThinking1').classList.remove('show');
 

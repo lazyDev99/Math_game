@@ -26,11 +26,15 @@ function renderStimulus(){
 }
 // ── BUILD BUTTONS ─────────────────────────────────────
 function buildButtons(choices){
-  const sh=[...choices].sort(()=>Math.random()-.5);
-  [1,2].forEach(p=>{
-    const row=document.getElementById('btns'+p);
+  // Each player gets their own order, and no choice sits in the same slot for
+  // both, so where the opponent taps says nothing about what they picked.
+  const first=shuffle([...choices]);
+  let second;
+  do{ second=shuffle([...choices]); }while(second.some((c,i)=>c===first[i]));
+  [first,second].forEach((order,i)=>{
+    const p=i+1, row=document.getElementById('btns'+p);
     row.innerHTML='';
-    sh.forEach(ch=>{
+    order.forEach(ch=>{
       const btn=document.createElement('button');
       btn.className='ans-btn'; btn.dataset.choice=ch; setMath(btn,ch);
       btn.addEventListener('pointerdown',e=>{ e.preventDefault(); tap(p,ch,btn); });
@@ -81,6 +85,7 @@ function updateStreak(){
     const d=document.createElement('div'); d.className='s-dot';
     if(G.streakDots[i]===1) d.classList.add('p1');
     else if(G.streakDots[i]===2) d.classList.add('p2');
+    else if(G.streakDots[i]===0) d.classList.add('tie');
     row.appendChild(d);
   }
 }

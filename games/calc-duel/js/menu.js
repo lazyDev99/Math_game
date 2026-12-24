@@ -1,5 +1,5 @@
 // ── SCREENS ──────────────────────────────────────────
-const SCR = {title:'titleScreen',countdown:'countdownScreen',game:'gameScreen',result:'roundResult',final:'finalScreen'};
+const SCR = {history:'historyScreen',title:'titleScreen',countdown:'countdownScreen',game:'gameScreen',result:'roundResult',final:'finalScreen'};
 function show(name){ Object.values(SCR).forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==SCR[name])); }
 
 // ── localStorage NAME PERSISTENCE ───────────────────
@@ -35,23 +35,23 @@ aboutModal.addEventListener('click',e=>{ if(e.target===aboutModal) aboutModal.cl
 let mode='normal';
 const modeNormalBtn=document.getElementById('modeNormalBtn');
 const modeComplexBtn=document.getElementById('modeComplexBtn');
-const modeBlackoutBtn=document.getElementById('modeBlackoutBtn');
+const modeHardBtn=document.getElementById('modeHardBtn');
 const modeDesc=document.getElementById('modeDesc');
 const MODE_DESCRIPTIONS={
-  normal:'Arithmetic, factorials, algebra and fractions. Starts gentle, ramps up.',
-  complex:'Multi-step questions with close answers.',
-  blackout:'The hardest: every other round the question vanishes mid-solve.'
+  normal:'Arithmetic, algebra and fractions. Starts gentle, ramps up.',
+  complex:'Multi-step questions with close answers, from round one.',
+  hard:'The toughest: longer expressions, harder algebra, fractions and word problems.'
 };
 function setMode(m){
   mode=m;
   modeNormalBtn.classList.toggle('active',m==='normal');
   modeComplexBtn.classList.toggle('active',m==='complex');
-  modeBlackoutBtn.classList.toggle('active',m==='blackout');
+  modeHardBtn.classList.toggle('active',m==='hard');
   modeDesc.textContent=MODE_DESCRIPTIONS[m];
 }
 modeNormalBtn.addEventListener('click',()=>setMode('normal'));
 modeComplexBtn.addEventListener('click',()=>setMode('complex'));
-modeBlackoutBtn.addEventListener('click',()=>setMode('blackout'));
+modeHardBtn.addEventListener('click',()=>setMode('hard'));
 
 // ── OPPONENT SELECTOR — Friend vs CPU ─────────────────
 let opponent='friend';

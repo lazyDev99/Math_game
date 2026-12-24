@@ -21,7 +21,8 @@ function genAlgebraQuestion(mode,progress){
     ['both','paren','quad','prod','sys','twovar','div'],
     ['both','dist','cubic','frac','sys2','quad','prod','twovar']
   ];
-  const kind=pick(KINDS[tier]);
+  const HARD_KINDS=['both','dist','dist','cubic','frac','sys2','sys2','quad','twovar'];
+  const kind=pick(mode==='hard' ? HARD_KINDS : KINDS[tier]);
   let x=pickX(tier,allowNeg);
   let text,label='🔢 FIND x',hint='',ans=x,errs=[],resultText,solve=true;
   const near=[x+1,x-1,x+2,x-2];

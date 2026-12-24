@@ -79,7 +79,7 @@ function genFractionQuestion(mode,progress){
               : tier===1 ? ['add','mul','add3']
               : tier===2 ? ['add','mul','add3','mul3']
               : ['add','mul','add3','mul3','combo'];
-  const kind=pick(kinds);
+  const kind=pick(mode==='hard' ? ['add','add3','mul3','combo','combo'] : kinds);
   const D1=[2,3,4,5,6,8,10,12], D2=[3,4,5,6,7,8,9], D3=[5,6,7,8,9,11,12];
   const prop=(d)=>[randInt(1,d-1),d];
   const okAns=f=>f[1]>=2 && f[0]<=60 && f[1]<=72 && f[0]/f[1]<4;
@@ -143,5 +143,5 @@ function genFractionQuestion(mode,progress){
     return { symbol:text, question:label, hint:'lowest terms', answer:fTok(ans), choices,
              resultText:`${text} = ${fTok(ans)}`, kind:'fraction-'+k, tier, cpu:fracCpu(tier,k) };
   }
-  return genPercentQuestion(mode,progress);   // safety net, should never trigger
+  return genClassicQuestion('arith',progress,mode);   // safety net, should never trigger
 }

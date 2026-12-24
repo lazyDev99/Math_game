@@ -103,18 +103,6 @@ body.dark .mode-ctrl{background:var(--paper)}
 .frac .fd{padding:.07em .22em 0;min-width:.9em}
 .ans-btn .frac{font-size:1.12em}   /* fractions on answer buttons: bigger, so they read at arm's length */
 
-/* BLACKOUT — equation briefly vanishes; card keeps its size, choices stay
-   tappable underneath the mask the whole time. */
-.blackout-mask{
-  position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-  flex-direction:column;gap:4px;pointer-events:none;background:var(--paper);
-}
-.stim-card.blackout-hidden .stim-symbol{visibility:hidden}
-.stim-card.blackout-hidden .blackout-mask{display:flex}
-.blackout-mask-icon{font-size:26px;animation:blackoutPulse 1.1s ease-in-out infinite}
-.blackout-mask-label{font-family:'Inter',sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-@keyframes blackoutPulse{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-
 /* FREEZE — disables tapping without hiding the problem. A small badge
    floats over the answer area to show the countdown, but the buttons
    underneath stay fully legible (just untappable). */
