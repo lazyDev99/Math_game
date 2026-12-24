@@ -184,19 +184,30 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .center-strip{padding:0 8px}
 .tug{height:4px}
 .s-dot{height:3px}
-body:not(.dark) #gameScreen{background:#F2F3F5;color:#15171C}
-body:not(.dark) .player-half.p1,body:not(.dark) .player-half.p2{background:#F2F3F5}
-body:not(.dark) .player-half{--mine:#2446B8}
-body:not(.dark) .player-half.p2{--mine:#B4372B}
+/* light mode: white surfaces, player colour only as an accent */
+body:not(.dark) #gameScreen,body:not(.dark) #countdownScreen,body:not(.dark) #roundResult,body:not(.dark) #finalScreen{background:#FAFAFB;color:#1B1D23}
+body:not(.dark) .player-half.p1,body:not(.dark) .player-half.p2{background:#FAFAFB}
+body:not(.dark) .p1:is(.player-half),body:not(.dark) .cd-half.top,body:not(.dark) .rr-half.top,body:not(.dark) .fin-half.top{--mine:#3461C9}
+body:not(.dark) .player-half.p2,body:not(.dark) .cd-half:not(.top),body:not(.dark) .rr-half:not(.top),body:not(.dark) .fin-half:not(.top){--mine:#C4483D}
+body:not(.dark) .cd-half,body:not(.dark) .rr-half,body:not(.dark) .fin-half.top,body:not(.dark) .fin-half:not(.top){background:#FAFAFB}
+body:not(.dark) .fin-half.top{border-top:1px solid #E6E8EC}
+body:not(.dark) .cd-num{color:var(--mine)}
 body:not(.dark) .half-name,body:not(.dark) .half-score{color:var(--mine)}
-body:not(.dark) .half-round,body:not(.dark) .stim-question{color:#5A5F6B}
-body:not(.dark) .stim-card{background:#fff;border:1px solid #DDE0E6;border-top:3px solid var(--mine)}
-body:not(.dark) .ans-btn{background:var(--mine);color:#fff}
-body:not(.dark) .ans-btn.flash-correct{background:#0B7A4B}
-body:not(.dark) .center-strip{background:#fff;border-block:1px solid #DDE0E6}
-body:not(.dark) #countdownScreen .cd-half,body:not(.dark) #roundResult .rr-half{background:#F2F3F5}
-body:not(.dark) .cd-half .cd-num{color:#2446B8}
-body:not(.dark) .cd-half:not(.top) .cd-num{color:#B4372B}
+body:not(.dark) .half-round,body:not(.dark) .stim-question,body:not(.dark) .stim-hint,body:not(.dark) .first-hint{color:#6B707C}
+body:not(.dark) .stim-card{background:#fff;border:1px solid #E6E8EC;box-shadow:0 2px 10px rgba(27,29,35,.05)}
+body:not(.dark) .stim-card::before{content:'';position:absolute;top:0;left:50%;width:44px;height:3px;margin-left:-22px;border-radius:0 0 3px 3px;background:var(--mine)}
+body:not(.dark) .stim-card.correct{box-shadow:inset 0 0 0 2px #1E9461}
+body:not(.dark) .ans-btn{background:#fff;color:#1B1D23;border:1px solid #DFE2E8;box-shadow:0 2px 0 #E4E6EB}
+body:not(.dark) .ans-btn:active{background:color-mix(in srgb,var(--mine) 9%,#fff);border-color:var(--mine);box-shadow:none;transform:translateY(1px)}
+body:not(.dark) .ans-btn.flash-correct{background:#1E9461;border-color:#1E9461;color:#fff}
+body:not(.dark) .freeze-overlay{background:#fff;color:#1B1D23;border:1px solid #DFE2E8;box-shadow:0 4px 14px rgba(27,29,35,.12)}
+body:not(.dark) .center-strip{background:#fff;border-block:1px solid #E6E8EC}
+body:not(.dark) .tug{background:#C4483D}
+body:not(.dark) .tug i{background:#3461C9;border-right-color:#fff}
+body:not(.dark) .s-dot.p1{background:#3461C9}body:not(.dark) .s-dot.p2{background:#C4483D}
+body:not(.dark) .fin-actions{background:#FAFAFB}
+body:not(.dark) .fin-actions button{box-shadow:0 2px 0 #E4E6EB;border:1px solid #DFE2E8}
+body:not(.dark) .fin-actions #againBtn{background:#1B1D23;border-color:#1B1D23}
 
 @media (max-height:700px){
   .logo{flex-direction:row;justify-content:center;margin-bottom:0}
