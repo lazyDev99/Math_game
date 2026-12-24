@@ -19,10 +19,10 @@ loadNames();
 const darkToggle=document.getElementById('darkToggle');
 function applyDark(on){
   document.body.classList.toggle('dark',on);
-  darkToggle.textContent=on?'☀️':'🌙';
+  document.querySelector('meta[name=theme-color]').content=on?'#171A30':'#EDEFF7';
   localStorage.setItem('calcduel_dark',on?'1':'0');
 }
-applyDark(localStorage.getItem('calcduel_dark')==='1');
+applyDark(localStorage.getItem('calcduel_dark')!=='0');
 darkToggle.addEventListener('click',()=>applyDark(!document.body.classList.contains('dark')));
 
 // ── ABOUT MODAL ──────────────────────────────────────
@@ -63,13 +63,14 @@ const cpuDiffDesc=document.getElementById('cpuDiffDesc');
 const name2Input=document.getElementById('name2');
 const name2Wrap=document.getElementById('name2Wrap');
 const diffBtns={ below:document.getElementById('diffEasyBtn'), average:document.getElementById('diffMediumBtn'), above:document.getElementById('diffHardBtn'), elite:document.getElementById('diffEliteBtn') };
-const CPU_LABEL={ below:'🤖 CPU (Below Avg)', average:'🤖 CPU (Average)', above:'🤖 CPU (Above Avg)', elite:'🤖 CPU (Elite)' };
+const CPU_LABEL={ below:'CPU (below avg)', average:'CPU (average)', above:'CPU (above avg)', elite:'CPU (elite)' };
 const CPU_DIFF_DESC={
-  below:'Slower to answer and more error-prone than a typical player.',
-  average:"My best estimate of a typical player's speed and accuracy on this game, reasoned from arithmetic-cognition research — not measured data.",
-  above:'Faster and considerably more accurate than a typical player.',
-  elite:"My estimate of roughly 99th-percentile performance on this game — very fast, rarely wrong. Same reasoning as Average, pushed to a plausible human ceiling — still not measured data."
+  below:'Slower and makes more mistakes than a typical player.',
+  average:'An estimate of a typical player, not measured data.',
+  above:'Faster and more accurate than a typical player.',
+  elite:'Very fast and rarely wrong. An estimate, not measured data.'
 };
+cpuDiffDesc.textContent=CPU_DIFF_DESC.average;
 
 function setOpponent(o){
   opponent=o;
@@ -123,21 +124,24 @@ document.getElementById('startBtn').addEventListener('click',()=>{
 });
 
 // ── COUNTDOWN ────────────────────────────────────────
+// A match opens with 3-2-1; later rounds only get a short "Round n" card.
+let cdTimers=[];
+function cdShow(text,sub,word){
+  [1,2].forEach(i=>{
+    const el=document.getElementById('cdN'+i);
+    el.textContent=text; el.className='cd-num'+(word?' word':'');
+    el.style.animation='none'; void el.offsetWidth; el.style.animation='popIn .16s var(--ease)';
+    document.getElementById('cdS'+i).textContent=sub;
+  });
+}
+function clearCountdown(){ cdTimers.forEach(clearTimeout); cdTimers=[]; }
 function countdown(cb){
-  show('countdown');
-  let n=3;
-  function set(val,go){
-    ['cdN1','cdN2'].forEach(id=>{
-      const el=document.getElementById(id);
-      el.textContent=val; el.className='cd-num'+(go?' go':'');
-      el.style.animation='none'; void el.offsetWidth;
-      el.style.animation='popIn .32s cubic-bezier(.34,1.56,.64,1)';
-    });
-  }
-  set(n);
-  const iv=setInterval(()=>{
-    n--;
-    if(n===0){ set('GO!',true); clearInterval(iv); setTimeout(cb,580); }
-    else set(n);
-  },750);
+  clearCountdown(); show('countdown');
+  [3,2,1].forEach((n,i)=>cdTimers.push(setTimeout(()=>{ cdShow(n,'Get ready'); sndCount(); },i*600)));
+  cdTimers.push(setTimeout(()=>{ sndGo(); cb(); },1800));
+}
+function interlude(cb){
+  clearCountdown(); show('countdown');
+  cdShow('Round '+(G.round+1),G.round+1===G.total?'Last one':'',true); sndCount();
+  cdTimers.push(setTimeout(cb,650));
 }

@@ -61,7 +61,6 @@ function tap(player, choice, btn, isCpu){
 
 // ── ROUND END ─────────────────────────────────────────
 function scheduleRoundEnd(winner){
-  sndRoundEnd();
   setTimeout(()=>showRoundResult(winner), 350);
 }
 

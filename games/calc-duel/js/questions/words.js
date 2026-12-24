@@ -143,7 +143,7 @@ function genWordQuestion(mode,progress){
     answer=fmtN(ans); choices=buildCloseChoices(ans,errs,clamp(Math.round(ans*0.1),3,12),0);
   }
   const timeMs=[22000,40000,65000][level]*(0.85+Math.random()*0.3);
-  return { symbol:text, question:'WORD PROBLEM', hint:'', answer, choices, word:true,
+  return { symbol:text, question:'Word problem', hint:'', answer, choices, word:true,
            resultText:'Answer: '+answer.replace(/[{}]/g,''), category:'Word · '+WORD_TOPICS[topic],
            cpu:{timeMs,accuracy:[0.85,0.73,0.68][level]} };
 }

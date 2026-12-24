@@ -94,7 +94,7 @@ function genFractionQuestion(mode,progress){
       else { a=prop(pick(D3)); b=prop(pick(D3)); }
       if(!fLowest(a)||!fLowest(b)) continue;
       if(tier>=2 && a[1]===b[1]) continue;
-      ans=fAdd(a,b); text=`${fTok(a)} + ${fTok(b)}`; label='➕ FRACTION SUM';
+      ans=fAdd(a,b); text=`${fTok(a)} + ${fTok(b)}`; label='Add the fractions';
       const l=lcm(a[1],b[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1]);
       P=s; D=l;
       errs=[[a[0]+b[0],l],[s+1,l],[s-1,l],[s+2,l],[s-2,l]];
@@ -102,7 +102,7 @@ function genFractionQuestion(mode,progress){
       const ds=tier===1?[2,3,4,6]:tier===2?[2,3,4,5,6,8]:[3,4,5,6,8,9,12];
       const a=prop(pick(ds)), b=prop(pick(ds)), c=prop(pick(ds));
       if(![a,b,c].every(fLowest)) continue;
-      ans=fAdd(fAdd(a,b),c); text=`${fTok(a)} + ${fTok(b)} + ${fTok(c)}`; label='➕ FRACTION SUM'; k='add';
+      ans=fAdd(fAdd(a,b),c); text=`${fTok(a)} + ${fTok(b)} + ${fTok(c)}`; label='Add the fractions'; k='add';
       const l=lcm(lcm(a[1],b[1]),c[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1])+c[0]*(l/c[1]);
       P=s; D=l;
       errs=[[a[0]+b[0]+c[0],l],[s+1,l],[s-1,l],[s+2,l],[s-2,l]];
@@ -114,7 +114,7 @@ function genFractionQuestion(mode,progress){
       if(!fLowest(a)||!fLowest(b)) continue;
       if((tier===1||tier===2) && !cancels(a,b)) continue;    // there is something to cross-cancel
       if(a[0]>a[1] && b[0]>b[1]) continue;
-      ans=fMul(a,b); text=`${fTok(a)} × ${fTok(b)}`; label='✖️ FRACTION PRODUCT';
+      ans=fMul(a,b); text=`${fTok(a)} × ${fTok(b)}`; label='Multiply the fractions';
       const n=a[0]*b[0], d=a[1]*b[1];
       P=n; D=d;
       errs=[[n+1,d],[n-1,d],[n+2,d],[n-2,d]];
@@ -123,7 +123,7 @@ function genFractionQuestion(mode,progress){
       const a=[randInt(1,pick(ds)+1),pick(ds)], b=[randInt(1,pick(ds)+1),pick(ds)], c=[randInt(1,pick(ds)+1),pick(ds)];
       if(![a,b,c].every(fLowest)) continue;
       if([a,b,c].some(f=>f[0]>f[1])) continue;
-      ans=fMul(fMul(a,b),c); text=`${fTok(a)} × ${fTok(b)} × ${fTok(c)}`; label='✖️ FRACTION PRODUCT'; k='mul';
+      ans=fMul(fMul(a,b),c); text=`${fTok(a)} × ${fTok(b)} × ${fTok(c)}`; label='Multiply the fractions'; k='mul';
       const n=a[0]*b[0]*c[0], d=a[1]*b[1]*c[1];
       P=n; D=d;
       errs=[[n+1,d],[n-1,d],[n+2,d],[n-2,d]];
@@ -131,7 +131,7 @@ function genFractionQuestion(mode,progress){
       const a=prop(pick(D2)), b=prop(pick(D2)), c=[randInt(1,9),pick([2,3,4,5,6,8,9,10])];
       if(![a,b,c].every(fLowest) || a[1]===b[1]) continue;
       const sum=fAdd(a,b); ans=fMul(sum,c);
-      text=`(${fTok(a)} + ${fTok(b)}) × ${fTok(c)}`; label='🧮 BRACKETS FIRST'; k='combo';
+      text=`(${fTok(a)} + ${fTok(b)}) × ${fTok(c)}`; label='Brackets first'; k='combo';
       const l=lcm(a[1],b[1]), s=a[0]*(l/a[1])+b[0]*(l/b[1]);
       P=s*c[0]; D=l*c[1];
       errs=[[P+1,D],[P-1,D],[P+2,D],[P-2,D]];

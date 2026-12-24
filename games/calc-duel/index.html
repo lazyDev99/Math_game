@@ -2,93 +2,86 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>CALC DUEL — 1v1 Math Duel</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Calc Duel</title>
+<meta name="theme-color" content="#171A30">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../shared/css/base.css">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="extra.css">
 </head>
 <body>
+<div class="pen-overlay" id="penO1"></div>
+<div class="pen-overlay" id="penO2"></div>
 
-
-<div class="pen-overlay p1o" id="penO1"></div>
-<div class="pen-overlay p2o" id="penO2"></div>
-
-<!-- TITLE -->
 <div class="screen" id="titleScreen">
-  <div class="title-grid"></div>
-  <a class="hub-link" href="../../index.html">← Games</a>
-  <button class="dark-toggle" id="darkToggle" title="Toggle dark mode">🌙</button>
-  <div class="title-content">
-    <div class="title-eyebrow">1v1 · Math Duel</div>
-    <div class="title-word">CALC <em>D</em>UEL</div>
-    <div class="title-tagline">Solve Faster · Don't Guess · Win</div>
-    <div class="opp-row">
-      <div class="mode-ctrl">
-        <button class="mode-btn active" id="oppFriendBtn">👥 Friend</button>
-        <button class="mode-btn" id="oppCpuBtn">🤖 CPU</button>
-      </div>
-      <div class="cpu-diff-ctrl" id="cpuDiffCtrl">
-        <button class="cpu-diff-btn" id="diffEasyBtn">Below Avg</button>
-        <button class="cpu-diff-btn active" id="diffMediumBtn">Average</button>
-        <button class="cpu-diff-btn" id="diffHardBtn">Above Avg</button>
-        <button class="cpu-diff-btn" id="diffEliteBtn">Elite</button>
-      </div>
-      <div class="cpu-diff-desc" id="cpuDiffDesc">My best estimate of a typical player's speed and accuracy on this game, reasoned from arithmetic-cognition research — not measured data.</div>
-    </div>
-    <div class="names-row">
-      <div class="name-wrap">
-        <div class="name-color-bar p1"></div>
-        <input class="name-input" id="name1" type="text" placeholder="Blue Player" maxlength="10">
-      </div>
-      <div class="name-wrap" id="name2Wrap">
-        <div class="name-color-bar p2"></div>
-        <input class="name-input" id="name2" type="text" placeholder="Red Player" maxlength="10">
-      </div>
-    </div>
-    <div class="rounds-row">
-      <span class="rounds-label">Rounds</span>
-      <div class="rounds-ctrl">
-        <button class="rounds-btn" id="rMinus">−</button>
-        <div class="rounds-divider"></div>
-        <div class="rounds-val" id="rVal">10</div>
-        <div class="rounds-divider"></div>
-        <button class="rounds-btn" id="rPlus">+</button>
-      </div>
-    </div>
-    <div class="mode-row">
-      <div class="mode-ctrl">
-        <button class="mode-btn active" id="modeNormalBtn">Normal</button>
-        <button class="mode-btn" id="modeComplexBtn">Complex</button>
-        <button class="mode-btn" id="modeHardBtn">Hard</button>
-      </div>
-      <div class="mode-desc" id="modeDesc">Arithmetic, algebra and fractions. Starts gentle, ramps up.</div>
-    </div>
-    <div class="mode-row"><div class="mode-ctrl">
-      <button class="mode-btn active" id="wordsOffBtn">No word problems</button>
-      <button class="mode-btn" id="wordsOnBtn">Arabic word problems</button>
-    </div></div>
-    <button class="start-btn" id="startBtn">▶ START DUEL</button>
+  <div class="top-bar">
+    <a class="icon-btn" href="../../index.html" aria-label="All games"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <span class="spacer"></span>
+    <button class="icon-btn" id="soundToggle" aria-label="Sound"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+    <button class="icon-btn" id="darkToggle" aria-label="Light or dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 000-16z" fill="currentColor"/></svg></button>
+    <button class="icon-btn" id="aboutBtn" aria-label="How to play"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17v.1"/></svg></button>
   </div>
-  <button class="about-btn" id="historyBtn">📊 Last game</button>
-  <button class="about-btn" id="aboutBtn">About & Instructions</button>
+  <div class="title-content">
+    <div class="logo"><svg class="mark" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="28" fill="var(--p2)"/><path d="M0 54V28C0 12.5 12.5 0 28 0h52c15.500 0 28 12.500 28 28v26z" fill="var(--p1)"/><g stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M44 18l20 20M64 18L44 38"/><path d="M42 81h24"/></g><g fill="#fff"><circle cx="54" cy="68" r="5"/><circle cx="54" cy="94" r="5"/></g></svg><h1>Calc Duel</h1></div>
+    <div class="seg">
+      <button class="mode-btn active" id="oppFriendBtn">Play a friend</button>
+      <button class="mode-btn" id="oppCpuBtn">Play the CPU</button>
+    </div>
+    <div class="seg cpu-diff-ctrl" id="cpuDiffCtrl">
+      <button id="diffEasyBtn">Below avg</button>
+      <button class="active" id="diffMediumBtn">Average</button>
+      <button id="diffHardBtn">Above avg</button>
+      <button id="diffEliteBtn">Elite</button>
+    </div>
+    <div class="cpu-diff-desc" id="cpuDiffDesc"></div>
+    <div class="seg">
+      <button class="active" id="modeNormalBtn">Normal</button>
+      <button id="modeComplexBtn">Complex</button>
+      <button id="modeHardBtn">Hard</button>
+    </div>
+    <div class="mode-desc" id="modeDesc">Arithmetic, algebra and fractions. Starts gentle, ramps up.</div>
+    <button class="start-btn" id="startBtn">Play</button>
+    <div class="sub-row">
+      <button class="key" id="optionsBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg><span>Match options</span></button>
+      <button class="key" id="historyBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span>Last game</span></button>
+    </div>
+  </div>
 </div>
 
-<!-- ABOUT MODAL -->
+<div class="modal-backdrop" id="optionsModal">
+  <div class="modal-box">
+    <h2>Match options</h2>
+    <div class="names-row">
+      <div class="name-wrap"><input class="name-input" id="name1" type="text" placeholder="Blue Player" maxlength="10" aria-label="Blue player name"></div>
+      <div class="name-wrap" id="name2Wrap"><input class="name-input" id="name2" type="text" placeholder="Red Player" maxlength="10" aria-label="Red player name"></div>
+    </div>
+    <div class="field"><span>Rounds</span>
+      <div class="stepper">
+        <button class="key" id="rMinus" aria-label="Fewer rounds">−</button>
+        <div class="rounds-val" id="rVal">10</div>
+        <button class="key" id="rPlus" aria-label="More rounds">+</button>
+      </div>
+    </div>
+    <div class="seg">
+      <button class="active" id="wordsOffBtn">No word problems</button>
+      <button id="wordsOnBtn">Arabic word problems</button>
+    </div>
+    <button class="key modal-close" id="optionsClose">Done</button>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="aboutModal">
   <div class="modal-box">
-    <div class="modal-title">CALC DUEL</div>
-    <span class="modal-tag">1v1 Math Duel</span>
-
+    <h2>How to play</h2>
     <div class="modal-section">
       <h3>What is this?</h3>
       <p>CALC DUEL is a two-player math duel on one phone. Both players see the same equation at the same instant. First correct answer takes the round — but a wrong guess freezes your side of the screen, so guessing costs you far more than it saves.</p>
     </div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-section">
       <h3>How to play</h3>
       <ul>
@@ -98,9 +91,6 @@
         <li>The round ends the instant either player answers correctly — even if the other player is frozen. If both players get locked out, nobody scores.</li>
       </ul>
     </div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-section">
       <h3>The freeze penalty</h3>
       <ul>
@@ -110,9 +100,6 @@
         <li>You get two tries per round. A second wrong answer locks you out until the next round.</li>
       </ul>
     </div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-section">
       <h3>Game modes</h3>
       <ul>
@@ -121,9 +108,6 @@
         <li><strong>Hard</strong> — longer expressions, two-digit numbers, the toughest algebra, fractions and word problems.</li>
       </ul>
     </div>
-
-    <div class="modal-divider"></div>
-
     <div class="modal-section">
       <h3>Scoring</h3>
       <ul>
@@ -132,137 +116,121 @@
         <li>Reaction times are tracked quietly and revealed at the end, alongside the final score.</li>
       </ul>
     </div>
-
-    <button class="modal-close" id="modalClose">Got it — Let's Play</button>
+    <button class="key modal-close" id="modalClose">Got it</button>
   </div>
 </div>
 
-<!-- HISTORY (last finished match only) -->
+<div class="modal-backdrop" id="pauseModal">
+  <div class="modal-box">
+    <h2>Paused</h2>
+    <p>Resuming gives a new question for this round.</p>
+    <button class="key modal-close" id="resumeBtn">Resume</button>
+    <button class="key modal-close" id="quitBtn">Quit match</button>
+  </div>
+</div>
+
 <div class="screen hidden" id="historyScreen">
   <div class="h-wrap">
-    <button class="h-back" id="historyBack">← Back</button>
+    <button class="icon-btn" id="historyBack" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <h2>Last game</h2>
     <div id="historyBody"></div>
   </div>
 </div>
 
-<!-- COUNTDOWN -->
 <div class="screen hidden" id="countdownScreen">
-  <div class="cd-half top">
-    <div class="cd-num" id="cdN1">3</div>
-    <div class="cd-sub">GET READY</div>
-  </div>
-  <div class="cd-divider"></div>
-  <div class="cd-half">
-    <div class="cd-num" id="cdN2">3</div>
-    <div class="cd-sub">GET READY</div>
-  </div>
+  <div class="cd-half top"><div class="cd-num" id="cdN1">3</div><div class="cd-sub" id="cdS1"></div></div>
+  <div class="cd-half"><div class="cd-num" id="cdN2">3</div><div class="cd-sub" id="cdS2"></div></div>
 </div>
 
-<!-- GAME -->
 <div class="screen hidden" id="gameScreen">
-  <!-- P1 half (rotated, far — blue) -->
   <div class="player-half p1">
     <div class="half-header">
       <span class="half-name p1" id="gName1">—</span>
-      <span class="half-round" id="gRound1">Round 1</span>
-      <span class="half-score p1" id="gScore1">—</span>
+      <span class="half-round" id="gRound1"></span>
+      <span class="half-score p1" id="gScore1">0</span>
     </div>
     <div class="stim-card" id="stim1">
       <div class="stim-question" id="sQ1"></div>
-      <div class="stim-symbol" id="sSym1">?</div>
+      <div class="stim-symbol" id="sSym1"></div>
       <div class="stim-hint" id="sHint1"></div>
       <div class="hitstop-flash" id="flash1"></div>
-      <div class="done-overlay p1bg" id="done1">✓</div>
+      <div class="done-overlay" id="done1"></div>
     </div>
     <div class="answer-row-wrap" id="rowWrap1">
       <div class="answer-row" id="btns1"></div>
       <div class="freeze-overlay" id="freezeOv1">
-        <div class="freeze-ic">❄️</div>
-        <div class="freeze-sec" id="freezeSec1">5.0s</div>
-        <div class="freeze-label">Frozen</div>
+        <span class="freeze-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+        <span class="freeze-sec" id="freezeSec1"></span>
+        <span class="freeze-label">Frozen</span>
       </div>
-      <div class="cpu-thinking" id="cpuThinking1">🤖 thinking…</div>
+      <div class="cpu-thinking" id="cpuThinking1">CPU is thinking</div>
     </div>
-    <div class="first-hint" id="hint1">Tap the right answer — fast!</div>
+    <div class="first-hint" id="hint1">Tap the right answer first</div>
   </div>
-
-  <!-- Center strip -->
   <div class="center-strip">
-    <div class="mode-badge" id="modeBadge">COMPLEX MODE</div>
-    <div class="streak-row" id="streakRow"></div>
+    <button class="icon-btn" id="pauseBtn" aria-label="Pause"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button>
+    <div class="seam-mid">
+      <div class="tug"><i id="tugFill"></i></div>
+      <div class="streak-row" id="streakRow"></div>
+    </div>
+    <button class="icon-btn" id="soundToggle2" aria-label="Sound"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
+    <div class="mode-badge" id="modeBadge"></div>
   </div>
-
-  <!-- P2 half (upright, near — red) -->
   <div class="player-half p2">
     <div class="half-header">
-      <span class="half-score p2" id="gScore2">—</span>
-      <span class="half-round" id="gRound2">Round 1</span>
       <span class="half-name p2" id="gName2">—</span>
+      <span class="half-round" id="gRound2"></span>
+      <span class="half-score p2" id="gScore2">0</span>
     </div>
     <div class="stim-card" id="stim2">
       <div class="stim-question" id="sQ2"></div>
-      <div class="stim-symbol" id="sSym2">?</div>
+      <div class="stim-symbol" id="sSym2"></div>
       <div class="stim-hint" id="sHint2"></div>
       <div class="hitstop-flash" id="flash2"></div>
-      <div class="done-overlay p2bg" id="done2">✓</div>
+      <div class="done-overlay" id="done2"></div>
     </div>
     <div class="answer-row-wrap" id="rowWrap2">
       <div class="answer-row" id="btns2"></div>
       <div class="freeze-overlay" id="freezeOv2">
-        <div class="freeze-ic">❄️</div>
-        <div class="freeze-sec" id="freezeSec2">5.0s</div>
-        <div class="freeze-label">Frozen</div>
+        <span class="freeze-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span>
+        <span class="freeze-sec" id="freezeSec2"></span>
+        <span class="freeze-label">Frozen</span>
       </div>
     </div>
-    <div class="first-hint" id="hint2">Tap the right answer — fast!</div>
+    <div class="first-hint" id="hint2">Tap the right answer first</div>
   </div>
 </div>
 
-<!-- ROUND RESULT (auto-advances, no button) -->
 <div class="screen hidden" id="roundResult">
   <div class="rr-half top">
-    <div class="rr-label">ROUND RESULT</div>
-    <div class="rr-winner" id="rrW1">—</div>
-    <div class="rr-times">
-      <div class="rr-box p1"><div class="n" id="rrT1a">—</div><div class="l" id="rrN1a">—</div></div>
-      <div class="rr-vs">VS</div>
-      <div class="rr-box p2"><div class="n" id="rrT2a">—</div><div class="l" id="rrN2a">—</div></div>
-    </div>
+    <div class="rr-winner" id="rrW1"></div>
+    <div class="rr-answer" id="rrA1"></div>
+    <div class="rr-meta" id="rrM1"></div>
   </div>
-  <div class="cd-divider"></div>
   <div class="rr-half">
-    <div class="rr-label">ROUND RESULT</div>
-    <div class="rr-winner" id="rrW2">—</div>
-    <div class="rr-times">
-      <div class="rr-box p1"><div class="n" id="rrT1b">—</div><div class="l" id="rrN1b">—</div></div>
-      <div class="rr-vs">VS</div>
-      <div class="rr-box p2"><div class="n" id="rrT2b">—</div><div class="l" id="rrN2b">—</div></div>
-    </div>
+    <div class="rr-winner" id="rrW2"></div>
+    <div class="rr-answer" id="rrA2"></div>
+    <div class="rr-meta" id="rrM2"></div>
   </div>
 </div>
 
-<!-- FINAL -->
 <div class="screen hidden" id="finalScreen">
   <div class="fin-half top" id="finHalf1">
-    <div class="fin-trophy" id="finTr1">🏆</div>
-    <div class="fin-result-label" id="finRL1">—</div>
-    <div class="fin-winner" id="finW1">—</div>
+    <div class="fin-result-label" id="finRL1"></div>
+    <div class="fin-winner" id="finW1"></div>
+    <div class="fin-score" id="finScore1"></div>
     <div class="stat-grid" id="finGrid1"></div>
-    <div id="catTable1"></div>
   </div>
-  <div class="cd-divider"></div>
   <div class="fin-half" id="finHalf2">
-    <div class="fin-trophy" id="finTr2">🏆</div>
-    <div class="fin-result-label" id="finRL2">—</div>
-    <div class="fin-winner" id="finW2">—</div>
+    <div class="fin-result-label" id="finRL2"></div>
+    <div class="fin-winner" id="finW2"></div>
+    <div class="fin-score" id="finScore2"></div>
     <div class="stat-grid" id="finGrid2"></div>
-    <div id="catTable2"></div>
-    <div class="verdict-box" id="finVerdict"></div>
   </div>
   <div class="fin-actions">
-    <button class="play-again-btn" id="finStatsBtn">📊 STATS</button>
-    <button class="play-again-btn" id="againBtn">PLAY AGAIN ↺</button>
+    <button class="key" id="homeBtn">Menu</button>
+    <button class="key" id="finStatsBtn">Stats</button>
+    <button class="key" id="againBtn">Play again</button>
   </div>
 </div>
 
@@ -285,5 +253,6 @@
 <script src="js/results.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/history.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

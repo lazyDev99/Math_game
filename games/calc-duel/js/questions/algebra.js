@@ -24,7 +24,7 @@ function genAlgebraQuestion(mode,progress){
   const HARD_KINDS=['both','dist','dist','cubic','frac','sys2','sys2','quad','twovar'];
   const kind=pick(mode==='hard' ? HARD_KINDS : KINDS[tier]);
   let x=pickX(tier,allowNeg);
-  let text,label='🔢 FIND x',hint='',ans=x,errs=[],resultText,solve=true;
+  let text,label='Find x',hint='',ans=x,errs=[],resultText,solve=true;
   const near=[x+1,x-1,x+2,x-2];
 
   switch(kind){
@@ -54,14 +54,14 @@ function genAlgebraQuestion(mode,progress){
     case 'plug': { // x = 4: 3x + 2
       const a=randInt(2,6), b=randInt(1,9); let s=Math.random()<0.5?1:-1;
       if(a*x+s*b<1) s=1;
-      ans=a*x+s*b; solve=false; label='🔌 PLUG IN';
+      ans=a*x+s*b; solve=false; label='Work it out';
       text=`x = ${x}: ${a}x ${s>0?'+':'−'} ${b}`;
       errs=[a+x+s*b, a*x-s*b, Number(`${a}${x}`)+s*b, a*(x+s*b), ans+1, ans-1];
       break; }
     case 'plug2': { // x = 6: x² − 5
       let s=Math.random()<0.5?1:-1; const b=randInt(1,Math.min(15,x*x-1));
       if(x*x+s*b<1) s=1;
-      ans=x*x+s*b; solve=false; label='🔌 PLUG IN';
+      ans=x*x+s*b; solve=false; label='Work it out';
       text=`x = ${x}: x² ${s>0?'+':'−'} ${b}`;
       errs=[2*x+s*b, x*x-s*b, ans+x, ans-x, ans+1, ans-1];
       break; }
@@ -75,7 +75,7 @@ function genAlgebraQuestion(mode,progress){
     case 'quad': { // x = −4: 2x² + 3x − 5
       const a=pick([1,2,3]), b=randNZ(-6,6), c=randNZ(-9,9);
       x = allowNeg ? randNZ(-6,7) : randInt(2,7);
-      ans=a*x*x+b*x+c; solve=false; label='🔌 PLUG IN';
+      ans=a*x*x+b*x+c; solve=false; label='Work it out';
       const poly=`${a===1?'':a}x²${b>0?' + ':' − '}${Math.abs(b)===1?'':Math.abs(b)}x${c>0?' + '+c:' − '+(-c)}`;
       text=`x = ${fmtN(x)}: ${poly}`;
       errs=[a*x*x-b*x+c, -a*x*x+b*x+c, a*x*x+b*x-c, ans+a, ans-a, ans+Math.abs(b), ans-Math.abs(b)];
@@ -83,13 +83,13 @@ function genAlgebraQuestion(mode,progress){
     case 'prod': { // x = 8: (x+3)(x−3)
       const a=randInt(2,7), b=randInt(2,7);
       x = allowNeg ? randNZ(-8,10) : randInt(3,10);
-      ans=(x+a)*(x-b); solve=false; label='🔌 PLUG IN';
+      ans=(x+a)*(x-b); solve=false; label='Work it out';
       text=`x = ${fmtN(x)}: (x+${a})(x−${b})`;
       errs=[x*x-a*b, x*x+(a+b)*x-a*b, (x+a)*(x+b), x*x+(a-b)*x+a*b, ans+a, ans-b];
       break; }
     case 'sys': { // x+y=s | x−y=d
       const y=randInt(1,9), s=x+y, dd=x-y;
-      label='🧩 TWO CLUES · FIND x';
+      label='Two clues, find x';
       text=`x+y=${fmtN(s)} | x−y=${fmtN(dd)}`;
       errs=[y, Math.round(s/2), Math.round(dd/2), ...near];
       break; }
@@ -106,7 +106,7 @@ function genAlgebraQuestion(mode,progress){
       errs=[Math.round(e/m), Math.round((e+a*c)/m), Math.round((e-a*c)/(a*b+d)), Math.round((e-c)/m), -x, ...near];
       break; }
     case 'cubic': { // x = −3: x³ + 2x²
-      x=randNZ(-4,4); solve=false; label='🔌 PLUG IN';
+      x=randNZ(-4,4); solve=false; label='Work it out';
       if(Math.random()<0.5){
         const a=randInt(1,4);
         ans=x**3+a*x*x;
@@ -127,7 +127,7 @@ function genAlgebraQuestion(mode,progress){
       break; }
     default: { // 'sys2': ax+y=s | x−y=d
       const a=randInt(2,4), y=randInt(1,9), s=a*x+y, dd=x-y;
-      label='🧩 TWO CLUES · FIND x';
+      label='Two clues, find x';
       text=`${a}x+y=${fmtN(s)} | x−y=${fmtN(dd)}`;
       errs=[y, Math.round(s/(a+1)), Math.round(dd/2), ...near];
     }

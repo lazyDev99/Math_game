@@ -54,9 +54,9 @@ function fitStimSymbols(){
       while(s>12 && el.offsetHeight>card.clientHeight-4) el.style.fontSize=(--s)+'px';
       return;
     }
-    let size = el.querySelector('.frac') ? 46 : 60;   // stacked fractions are about twice as tall
+    let size = el.querySelector('.frac') ? 44 : 56;   // stacked fractions are about twice as tall
     el.style.fontSize=size+'px';
-    while(size>18 && el.scrollWidth>el.clientWidth-4){
+    while(size>18 && el.scrollWidth>card.clientWidth-20){
       size-=2;
       el.style.fontSize=size+'px';
     }
@@ -65,9 +65,9 @@ function fitStimSymbols(){
 
 function fitAnswerButtons(){
   document.querySelectorAll('.ans-btn').forEach(btn=>{
-    let size=20;
+    let size=24;
     btn.style.fontSize=size+'px';
-    while(size>12 && (btn.scrollWidth>btn.clientWidth-8 || btn.scrollHeight>btn.clientHeight-8)){
+    while(size>12 && (btn.scrollWidth>btn.clientWidth+1 || btn.scrollHeight>btn.clientHeight+1)){
       size-=1;
       btn.style.fontSize=size+'px';
     }
@@ -77,6 +77,7 @@ function fitAnswerButtons(){
 function updateScoreDisplay(){
   document.getElementById('gScore1').textContent=G.correct1;
   document.getElementById('gScore2').textContent=G.correct2;
+  document.getElementById('tugFill').style.width=(50+50*(G.correct1-G.correct2)/G.total)+'%';
 }
 
 function updateStreak(){

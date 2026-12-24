@@ -146,7 +146,7 @@ function genClassicQuestion(kind,progress,mode){
 
   return {
     symbol: eq.text,
-    question: 'SOLVE',
+    question: 'Solve',
     hint: '',
     answer: fmtN(answer),
     choices,

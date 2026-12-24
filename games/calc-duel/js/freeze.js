@@ -29,18 +29,19 @@ function refreshFreezeVisuals(player){
   const overlay=document.getElementById('freezeOv'+player);
   const label=document.getElementById('freezeSec'+player);
 
-  const ic=overlay.querySelector('.freeze-ic'), lab=overlay.querySelector('.freeze-label');
+  const lab=overlay.querySelector('.freeze-label');
   const tick=()=>{
     const locked = player===1 ? G.lockedOut1 : G.lockedOut2;
     if(locked){
       overlay.classList.add('show'); wrap.classList.add('frozen'); row.style.pointerEvents='none';
-      ic.textContent='🔒'; label.textContent='OUT'; lab.textContent='Locked out';
+      label.textContent='OUT'; lab.textContent='Locked out';
       return;
     }
-    ic.textContent='❄️'; lab.textContent='Frozen';
+    lab.textContent='Frozen';
     const until = player===1 ? G.frozenUntil1 : G.frozenUntil2;
     const remain = until - performance.now();
     if(remain<=0){
+      if(overlay.classList.contains('show') && G.roundActive) sndThaw();
       overlay.classList.remove('show');
       wrap.classList.remove('frozen');
       row.style.pointerEvents='';

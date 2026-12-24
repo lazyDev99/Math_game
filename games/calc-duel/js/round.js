@@ -10,7 +10,7 @@ function nextRound(){
   G.roundGuesses1=0; G.roundGuesses2=0; G.lockedOut1=false; G.lockedOut2=false;
   refreshFreezeVisuals(1); refreshFreezeVisuals(2);
 
-  const txt=`ROUND ${G.round} / ${G.total}`;
+  const txt=`${G.round} of ${G.total}`;
   document.getElementById('gRound1').textContent=txt;
   document.getElementById('gRound2').textContent=txt;
   document.getElementById('gName1').textContent=G.p1;
@@ -45,9 +45,11 @@ function nextRound(){
 
   show('game');
 
-  setTimeout(()=>{
+  clearTimeout(G.startTimer);
+  G.startTimer=setTimeout(()=>{
     G.roundActive=true;
     G.roundStart=performance.now();
     if(G.vsCPU) scheduleCpuMove();
+    if(document.hidden) pauseMatch();
   },300);
 }
