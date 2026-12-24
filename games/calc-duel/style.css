@@ -1,3 +1,5 @@
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(../../shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(../../shared/fonts/inter-600.woff) format('woff')}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 button,input{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer}
@@ -162,6 +164,40 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
 .particle{position:fixed;pointer-events:none;z-index:100;animation:pFly .5s var(--ease) forwards}
 @keyframes pFly{to{transform:translate(var(--tx),var(--ty)) scale(0);opacity:0}}
 
+/* ── match screens: Inter, lighter weights, smaller type ── */
+#gameScreen,#countdownScreen,#roundResult{font-family:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif;font-feature-settings:'tnum'}
+.player-half{justify-content:center;gap:12px;padding:10px 16px 12px}
+.half-header{max-width:380px}
+.half-name{font-size:13px;font-weight:600}
+.half-score{font-size:22px;font-weight:600}
+.half-round{font-size:12px;font-weight:500}
+.stim-card{flex:1 1 0;max-height:176px;max-width:380px;margin:0;border-radius:14px}
+.stim-question{font-size:12px;font-weight:500;top:12px}
+.stim-symbol{font-weight:600;letter-spacing:-.01em;padding-top:10px}
+.stim-card.word{max-height:200px}
+.stim-card.word .stim-symbol{font-weight:500;letter-spacing:0;line-height:1.7}
+.answer-row-wrap{max-width:380px}
+.answer-row{gap:8px}
+.ans-btn{height:clamp(46px,6.6vh,56px);font-weight:600;border-radius:12px;box-shadow:none}
+.ans-btn:active{transform:scale(.97);box-shadow:none}
+.first-hint{font-size:12px;font-weight:500}
+.center-strip{padding:0 8px}
+.tug{height:4px}
+.s-dot{height:3px}
+body:not(.dark) #gameScreen{background:#F2F3F5;color:#15171C}
+body:not(.dark) .player-half.p1,body:not(.dark) .player-half.p2{background:#F2F3F5}
+body:not(.dark) .player-half{--mine:#2446B8}
+body:not(.dark) .player-half.p2{--mine:#B4372B}
+body:not(.dark) .half-name,body:not(.dark) .half-score{color:var(--mine)}
+body:not(.dark) .half-round,body:not(.dark) .stim-question{color:#5A5F6B}
+body:not(.dark) .stim-card{background:#fff;border:1px solid #DDE0E6;border-top:3px solid var(--mine)}
+body:not(.dark) .ans-btn{background:var(--mine);color:#fff}
+body:not(.dark) .ans-btn.flash-correct{background:#0B7A4B}
+body:not(.dark) .center-strip{background:#fff;border-block:1px solid #DDE0E6}
+body:not(.dark) #countdownScreen .cd-half,body:not(.dark) #roundResult .rr-half{background:#F2F3F5}
+body:not(.dark) .cd-half .cd-num{color:#2446B8}
+body:not(.dark) .cd-half:not(.top) .cd-num{color:#B4372B}
+
 @media (max-height:700px){
   .logo{flex-direction:row;justify-content:center;margin-bottom:0}
   .mark{width:52px}.logo h1{font-size:32px}
@@ -176,3 +212,4 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stro
   .player-half:has(.stim-card.word) .ans-btn{height:42px}
   .player-half:has(.stim-card.word) .answer-row{gap:7px}
 }
+@media (max-height:700px){ .ans-btn{height:46px} .stim-card{max-height:150px} .stim-card.word{max-height:190px} .player-half{gap:6px;padding-block:5px 6px} }

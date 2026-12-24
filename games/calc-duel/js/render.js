@@ -50,11 +50,11 @@ function fitStimSymbols(){
   document.querySelectorAll('.stim-symbol').forEach(el=>{
     const card=el.parentElement;
     if(card.classList.contains('word')){
-      let s=20; el.style.fontSize=s+'px';
+      let s=17; el.style.fontSize=s+'px';
       while(s>12 && el.offsetHeight>card.clientHeight-4) el.style.fontSize=(--s)+'px';
       return;
     }
-    let size = el.querySelector('.frac') ? 44 : 56;   // stacked fractions are about twice as tall
+    let size = el.querySelector('.frac') ? 30 : 34;   // stacked fractions are about twice as tall
     el.style.fontSize=size+'px';
     while(size>18 && el.scrollWidth>card.clientWidth-20){
       size-=2;
@@ -65,7 +65,7 @@ function fitStimSymbols(){
 
 function fitAnswerButtons(){
   document.querySelectorAll('.ans-btn').forEach(btn=>{
-    let size=24;
+    let size=21;
     btn.style.fontSize=size+'px';
     while(size>12 && (btn.scrollWidth>btn.clientWidth+1 || btn.scrollHeight>btn.clientHeight+1)){
       size-=1;
