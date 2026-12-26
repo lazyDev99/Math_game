@@ -2,7 +2,7 @@
 const HISTORY_KEY='calcduel_last_game';
 
 function saveHistory(){
-  const game={ when:Date.now(), mode:G.mode, names:[G.p1,G.p2], vsCPU:G.vsCPU,
+  const game={ when:Date.now(), mode:G.mode, puzzles:G.puzzles==='only', names:[G.p1,G.p2], vsCPU:G.vsCPU,
                score:[G.correct1,G.correct2], rounds:G.log };
   try{ localStorage.setItem(HISTORY_KEY,JSON.stringify(game)); }catch(e){}
 }
@@ -42,7 +42,7 @@ function renderHistory(){
   if(!game){ body.appendChild(node('p','h-note','No finished match yet. Play one and its stats will show up here.')); return; }
 
   const mode={normal:'Normal',complex:'Complex',hard:'Hard'}[game.mode]||game.mode;
-  body.appendChild(node('p','h-note',new Date(game.when).toLocaleString()+' · '+mode+' · '+game.score[0]+'–'+game.score[1]));
+  body.appendChild(node('p','h-note',new Date(game.when).toLocaleString()+' · '+(game.puzzles?'Puzzles, ':'')+mode+' · '+game.score[0]+'–'+game.score[1]));
   body.appendChild(node('p','h-note','Times are average solve times. Only the player who wins a round gets a time.'
     +(game.vsCPU?' CPU times are simulated.':'')));
 
@@ -61,6 +61,7 @@ function renderHistory(){
     card.appendChild(q);
     const a=node('div','h-a'); a.dir='ltr'; setMath(a,r.word ? r.result : r.result.replace(r.symbol,'').replace(/^ = /,'= '));
     card.appendChild(a);
+    if(r.rule) card.appendChild(node('div','h-sub','Rule: '+r.rule));
     card.appendChild(node('div','h-who '+(r.winner?'p'+r.winner:'none'),
       r.winner ? game.names[r.winner-1]+' solved it in '+secs(r.ms) : 'Not solved'));
     [1,2].forEach(p=>{

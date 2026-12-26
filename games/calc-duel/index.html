@@ -40,6 +40,10 @@
     </div>
     <div class="cpu-diff-desc" id="cpuDiffDesc"></div>
     <div class="seg">
+      <button class="active" id="styleClassicBtn">Classic</button>
+      <button id="stylePuzzleBtn">Puzzles</button>
+    </div>
+    <div class="seg">
       <button class="active" id="modeNormalBtn">Normal</button>
       <button id="modeComplexBtn">Complex</button>
       <button id="modeHardBtn">Hard</button>
@@ -68,8 +72,8 @@
       </div>
     </div>
     <div class="seg">
-      <button class="active" id="wordsOffBtn">No word problems</button>
-      <button id="wordsOnBtn">Arabic word problems</button>
+      <button id="wordsOffBtn">No word problems</button>
+      <button class="active" id="wordsOnBtn">Arabic word problems</button>
     </div>
     <button class="key modal-close" id="optionsClose">Done</button>
   </div>
@@ -79,6 +83,8 @@
   <div class="modal-box">
     <h2>How to play</h2>
     <div class="modal-section">
+      <h3>Puzzles</h3>
+      <p>In Puzzles mode, work out the hidden rule from the clues, then apply it. The rule is shown after each puzzle.</p>
       <h3>What is this?</h3>
       <p>CALC DUEL is a two-player math duel on one phone. Both players see the same equation at the same instant. First correct answer takes the round — but a wrong guess freezes your side of the screen, so guessing costs you far more than it saves.</p>
     </div>
@@ -243,6 +249,7 @@
 <script src="js/questions/words.js"></script>
 <script src="js/questions/algebra.js"></script>
 <script src="js/questions/fraction.js"></script>
+<script src="js/questions/puzzles.js"></script>
 <script src="js/questions/plan.js"></script>
 <script src="js/state.js"></script>
 <script src="js/render.js"></script>

@@ -11,7 +11,7 @@ function showRoundResult(winner){
     const w=document.getElementById('rrW'+i); w.textContent=wName; w.className='rr-winner '+wClass;
     const a=document.getElementById('rrA'+i); a.dir='ltr'; setMath(a,eqText.replace('Answer: ',''));
     document.getElementById('rrM'+i).textContent =
-      (winner ? 'in '+(G.rec.ms/1000).toFixed(1)+'s,  ' : '')+G.correct1+' – '+G.correct2;
+      (G.stimulus.rule ? 'Rule: '+G.stimulus.rule+'\n' : '') + (winner ? 'in '+(G.rec.ms/1000).toFixed(1)+'s,  ' : '')+G.correct1+' – '+G.correct2;
   });
   show('result');
 
@@ -19,7 +19,7 @@ function showRoundResult(winner){
   setTimeout(()=>{
     if(G.round>=G.total) showFinal();
     else interlude(()=>nextRound());
-  }, G.stimulus.word ? BETWEEN_MS+600 : BETWEEN_MS);
+  }, G.stimulus.rule ? BETWEEN_MS+1600 : G.stimulus.word ? BETWEEN_MS+600 : BETWEEN_MS);
 }
 
 // ── FINAL ─────────────────────────────────────────────

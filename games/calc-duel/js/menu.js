@@ -47,7 +47,7 @@ function setMode(m){
   modeNormalBtn.classList.toggle('active',m==='normal');
   modeComplexBtn.classList.toggle('active',m==='complex');
   modeHardBtn.classList.toggle('active',m==='hard');
-  modeDesc.textContent=MODE_DESCRIPTIONS[m];
+  paintModeDesc();
 }
 modeNormalBtn.addEventListener('click',()=>setMode('normal'));
 modeComplexBtn.addEventListener('click',()=>setMode('complex'));
@@ -102,9 +102,27 @@ let rounds=10;
 document.getElementById('rMinus').addEventListener('click',()=>{ if(rounds>3){rounds--;document.getElementById('rVal').textContent=rounds;} });
 document.getElementById('rPlus').addEventListener('click',()=>{ if(rounds<30){rounds++;document.getElementById('rVal').textContent=rounds;} });
 
-let useWords=false;
+let useWords=true;
 const wordBtns=[document.getElementById('wordsOffBtn'),document.getElementById('wordsOnBtn')];
 wordBtns.forEach((b,i)=>b.addEventListener('click',()=>{ useWords=!!i; wordBtns.forEach((x,j)=>x.classList.toggle('active',i===j)); }));
+
+// Classic and Puzzles are separate games; each has the three difficulty levels.
+const PUZZLE_DESCRIPTIONS={
+  normal:'Find the hidden rule. Small numbers, one simple step.',
+  complex:'Find the hidden rule. A little more to spot, still quick.',
+  hard:'Trickier rules with more than one step.'
+};
+let gameStyle='classic';
+try{ gameStyle=localStorage.getItem('calcduel_style')==='puzzle'?'puzzle':'classic'; }catch(e){}
+const styleBtns={classic:document.getElementById('styleClassicBtn'), puzzle:document.getElementById('stylePuzzleBtn')};
+function paintModeDesc(){ modeDesc.textContent=(gameStyle==='puzzle'?PUZZLE_DESCRIPTIONS:MODE_DESCRIPTIONS)[mode]; }
+function setStyle(v){
+  gameStyle=v; try{ localStorage.setItem('calcduel_style',v); }catch(e){}
+  Object.entries(styleBtns).forEach(([k,b])=>b.classList.toggle('active',k===v));
+  paintModeDesc();
+}
+Object.entries(styleBtns).forEach(([k,b])=>b.addEventListener('click',()=>setStyle(k)));
+setStyle(gameStyle);
 
 // ── START ────────────────────────────────────────────
 document.getElementById('startBtn').addEventListener('click',()=>{
@@ -119,7 +137,7 @@ document.getElementById('startBtn').addEventListener('click',()=>{
     n1 = humanName;
     n2 = document.getElementById('name2').value.trim()||'Red Player';
   }
-  G=freshState(n1,n2,rounds,mode,isCPU,cpuDifficulty,useWords);
+  G=freshState(n1,n2,rounds,mode,isCPU,cpuDifficulty,useWords,gameStyle==='puzzle'?'only':'off');
   countdown(()=>nextRound());
 });
 

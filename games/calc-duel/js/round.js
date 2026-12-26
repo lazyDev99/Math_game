@@ -29,7 +29,7 @@ function nextRound(){
   // Generate equation for this round
   G.stimulus=generateEquation(G.round,G.total,G.plan,G.mode);
   G.rec={cat:G.stimulus.category, symbol:G.stimulus.symbol, result:G.stimulus.resultText,
-         word:!!G.stimulus.word, winner:0, ms:null, wrong1:[], wrong2:[]};
+         word:!!G.stimulus.word, rule:G.stimulus.rule, winner:0, ms:null, wrong1:[], wrong2:[]};
   renderStimulus();
   buildButtons(G.stimulus.choices);
 

@@ -224,3 +224,15 @@ body:not(.dark) .fin-actions #againBtn{background:#1B1D23;border-color:#1B1D23}
   .player-half:has(.stim-card.word) .answer-row{gap:7px}
 }
 @media (max-height:700px){ .ans-btn{height:46px} .stim-card{max-height:150px} .stim-card.word{max-height:190px} .player-half{gap:6px;padding-block:5px 6px} }
+/* puzzles: a few short clue lines */
+.stim-card.puzzle .stim-symbol{white-space:pre;text-align:center;line-height:1.3;display:block}
+.stim-card.puzzle{padding-top:28px;padding-bottom:6px}
+.stim-card.puzzle .stim-question{top:9px}
+.stim-card.puzzle{max-height:200px}
+.rr-meta{white-space:pre-line;text-align:center;line-height:1.6}
+.h-q{white-space:pre-line}
+@media (max-height:700px){
+  .player-half:has(.stim-card.puzzle) .ans-btn{height:40px}
+  .player-half:has(.stim-card.puzzle) .answer-row{gap:6px}
+  .player-half:has(.stim-card.puzzle) .first-hint{display:none}
+}

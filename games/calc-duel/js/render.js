@@ -19,6 +19,7 @@ function renderStimulus(){
     document.getElementById('sQ'+p).textContent=G.stimulus.question||'';
     document.getElementById('sHint'+p).textContent=G.stimulus.hint||'';
     document.getElementById('stim'+p).classList.toggle('word',!!G.stimulus.word);
+    document.getElementById('stim'+p).classList.toggle('puzzle',!!G.stimulus.puzzle);
     setMath(sym,G.stimulus.symbol||'');
     sym.style.fontSize='';
   });
@@ -52,6 +53,11 @@ function fitStimSymbols(){
     if(card.classList.contains('word')){
       let s=17; el.style.fontSize=s+'px';
       while(s>12 && el.offsetHeight>card.clientHeight-4) el.style.fontSize=(--s)+'px';
+      return;
+    }
+    if(card.classList.contains('puzzle')){       // several clue lines: fit both ways
+      let s=26; el.style.fontSize=s+'px';
+      while(s>13 && (el.offsetHeight>card.clientHeight-36 || el.scrollWidth>card.clientWidth-20)) el.style.fontSize=(--s)+'px';
       return;
     }
     let size = el.querySelector('.frac') ? 30 : 34;   // stacked fractions are about twice as tall
