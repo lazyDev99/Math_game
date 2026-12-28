@@ -8,6 +8,8 @@ No build step: open index.html or serve the folder (e.g. GitHub Pages).
       index.html, style.css, manifest.webmanifest, sw.js, icons/
       js/questions/     one file per question family + round plan
       js/               config, state, round flow, input, CPU, results, menu
+    games/killer-duel/  same layout; js/generator.js makes and grades the puzzles,
+                        js/config.js holds hint and freeze timings
 
 Scripts are plain globals: load order in the game's index.html matters (menu.js, history.js, then app.js, last).
 
