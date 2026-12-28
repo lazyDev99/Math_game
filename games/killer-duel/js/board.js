@@ -45,6 +45,8 @@ function drawBoard(host,pz,opts={}){
     root.appendChild(svg('rect',{x:x+3,y:y+3,width:String(c.sum).length*17+8,height:28,class:f===pz.target?'g-tag t':'g-tag'}));
     root.appendChild(svg('text',{x:x+6,y:y+28,class:'g-sum'},c.sum));
   });
+  const f=opts.flash;
+  if(f) root.appendChild(svg('rect',{x:f.cell%n*100,y:Math.floor(f.cell/n)*100,width:100,height:100,class:f.ok?'g-right':'g-wrong'}));
   for(let i=0;i<n*n;i++){
     const x=i%n*100, y=Math.floor(i/n)*100;
     const single=pz.cages.some(c=>c.cells.length===1 && c.cells[0]===i);   // a free digit
@@ -55,25 +57,45 @@ function drawBoard(host,pz,opts={}){
     else if(shown){ text=pz.solution[i]; cls+=' revealed'; }
     else if(i===pz.target){ text='?'; cls+=' q'; }
     else if(opts.notes && opts.notes[i]){ text=opts.notes[i]; cls+=' note'; }
+    if(f && f.cell===i && !opts.solved){ text=f.v; cls='g-digit flashed'; }
     if(text!=null) root.appendChild(svg('text',{x:x+50,y:y+79,class:cls},text));
-    if(opts.onCell && i!==pz.target && !single && !shown){
+    if(opts.onCell && !single && !shown){
       const hit=svg('rect',{x,y,width:100,height:100,class:'g-hit','data-cell':i});
       hit.addEventListener('pointerdown',e=>{ e.preventDefault(); opts.onCell(i); });
       root.appendChild(hit);
     }
+  }
+  if(opts.selected!=null){
+    const i=opts.selected;
+    root.appendChild(svg('rect',{x:i%n*100+5,y:Math.floor(i/n)*100+5,width:90,height:90,class:'g-sel'}));
   }
   host.textContent=''; host.appendChild(root);
 }
 
 function paintBoard(p){
   drawBoard(document.getElementById('board'+p), G.puzzle, {
-    notes:G.notes[p-1], revealed:G.revealed,
+    notes:G.notes[p-1], revealed:G.revealed, selected:G.sel[p-1], flash:G.flash[p-1],
     onCell:i=>{
       if(!G.roundActive || (p===1 && G.vsCPU)) return;
-      G.notes[p-1][i]=((G.notes[p-1][i]||0)+1)%(G.puzzle.n+1);
-      paintBoard(p);
+      G.sel[p-1]=i; paintBoard(p);
     }
   });
+}
+// A bottom key fills the selected cell. On the "?" cell it is your final answer.
+function press(p,v,btn){
+  if(!G.roundActive || G.roundOver || isFrozen(p) || (p===1 && G.vsCPU)) return;
+  const i=G.sel[p-1], pz=G.puzzle;
+  if(i===pz.target){ tap(p,String(v),btn); return; }
+  if(G.notes[p-1][i] || G.revealed.has(i)) return;       // already solved
+  const ok=pz.solution[i]===v, round=G.round;
+  if(ok){ G.notes[p-1][i]=v; sndUi(); }
+  else {                                                 // a short freeze stops trial and error
+    G['frozenUntil'+p]=performance.now()+CELL_FREEZE_MS;
+    refreshFreezeVisuals(p); sndWrong();
+  }
+  const flash=G.flash[p-1]={cell:i,v,ok};
+  paintBoard(p);
+  setTimeout(()=>{ if(G.round===round && G.flash[p-1]===flash){ G.flash[p-1]=null; paintBoard(p); } },FLASH_MS);
 }
 function paintBoards(){ paintBoard(1); paintBoard(2); }
 
@@ -83,7 +105,7 @@ function buildAnswers(n){
     const row=document.getElementById('btns'+p); row.textContent=''; row.style.gridTemplateColumns=`repeat(${n},1fr)`;
     for(let v=1;v<=n;v++){
       const b=document.createElement('button'); b.className='ans-btn'; b.dataset.choice=v; b.textContent=v;
-      b.addEventListener('pointerdown',e=>{ e.preventDefault(); tap(p,String(v),b); });
+      b.addEventListener('pointerdown',e=>{ e.preventDefault(); press(p,v,b); });
       row.appendChild(b);
     }
   });

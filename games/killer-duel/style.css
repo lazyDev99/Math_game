@@ -256,6 +256,10 @@ body:not(.dark) .stim-card::before{display:none}
 .g-digit.q{font-weight:700}
 .g-digit.revealed{fill:#0E8F5B}
 .g-hit{fill:transparent}
+.g-sel{fill:none;stroke:#325aaf;stroke-width:7;pointer-events:none}
+.g-right{fill:#8fe3b8}.g-wrong{fill:#ffb3ad}
+.g-digit.flashed{fill:#1A1D33;font-weight:700}
+.g-digit.note{fill:#b4bfd6;font-size:44px}
 .answer-row-wrap{max-width:420px}
 .answer-row{gap:6px}
 .ans-btn,.ans-btn:nth-child(n+4){grid-column:auto;height:clamp(42px,5.8vh,52px);font-size:24px}

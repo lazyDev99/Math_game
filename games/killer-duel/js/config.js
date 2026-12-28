@@ -9,4 +9,6 @@ const TIMING={
 const FAST_WRONG_FRAC = 0.25;   // wrong within 25% of typical time = a guess
 const FAST_WRONG_MULT = 1.6;
 const MAX_GUESSES_PER_ROUND = 2;
+const CELL_FREEZE_MS = 5000;    // wrong digit in an ordinary cell
+const FLASH_MS = 900;           // how long right/wrong feedback shows
 const RESULT_MS = 6000;         // solved grid stays up (tap to skip)

@@ -17,7 +17,7 @@ function nextRound(){
   document.getElementById('cpuThinking1').classList.remove('show');
 
   const pz=G.puzzle=genKiller(G.mode);
-  G.notes=[{}, {}]; G.revealed=new Set();
+  G.notes=[{}, {}]; G.sel=[pz.target, pz.target]; G.flash=[null, null]; G.revealed=new Set();
   G.rec={cat:pz.n+'×'+pz.n, puzzle:pz, winner:0, ms:null, hints:0, wrong1:[], wrong2:[]};
   refreshFreezeVisuals(1); refreshFreezeVisuals(2);
   buildAnswers(pz.n);
