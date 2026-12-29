@@ -248,6 +248,9 @@ body:not(.dark) .stim-card::before{display:none}
 @keyframes deal{from{transform:scale(.8) rotate(-4deg);opacity:0}}
 .grid.nudge{animation:nope .22s var(--ease)}
 .g-bg{fill:#fff}
+.g-done{fill:#D9F4E3}
+.g-done.pop{animation:fadein .35s ease-out}
+@keyframes fadein{from{opacity:0}}
 .g-cross{fill:#3461C9;opacity:.11}.g-same{fill:#3461C9;opacity:.28}
 .g-thin{stroke:rgba(52,72,97,.22);stroke-width:2}
 .g-thick{stroke:#344861;stroke-width:6}
@@ -255,7 +258,7 @@ body:not(.dark) .stim-card::before{display:none}
 .g-cage{fill:none;stroke:rgba(52,72,97,.6);stroke-width:2.4;stroke-dasharray:9 6}
 .g-sum{font-size:28px;font-weight:600;fill:#344861}
 .g-digit{font-size:58px;font-weight:600;text-anchor:middle;fill:#27354d}
-.g-digit.mine{fill:#2459D6}
+.g-digit.mine{fill:#12714A}
 .g-digit.bad{fill:#C62F25}
 .g-digit.pop{animation:pop .42s cubic-bezier(.2,1.7,.4,1)}
 @keyframes pop{from{transform:scale(.2);opacity:0}}

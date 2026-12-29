@@ -27,21 +27,6 @@ function cagePath(cage,n){
   return path;
 }
 
-// Soft tint per cage, chosen so touching cages differ.
-const TINTS=['#FFE3E0','#E0EDFF','#E2F6E6','#FFF1CC','#EFE5FF','#DDF4F6'];
-function cageColors(pz){
-  const n=pz.n, owner=[]; pz.cages.forEach((c,k)=>c.cells.forEach(i=>owner[i]=k));
-  const col=[];
-  pz.cages.forEach((c,k)=>{
-    const near=new Set();
-    c.cells.forEach(i=>{ const r=Math.floor(i/n), x=i%n;
-      [[r-1,x],[r+1,x],[r,x-1],[r,x+1]].forEach(([a,b])=>{ if(a>=0&&b>=0&&a<n&&b<n) near.add(col[owner[a*n+b]]); }); });
-    const free=TINTS.map((_,t)=>t).filter(t=>!near.has(t));
-    col[k]=free[k%free.length];
-  });
-  return col.map(t=>TINTS[t]);
-}
-
 // view: fill {cell:digit}, sel, solved (show answer)
 // fx:   deal, pop (cell), wave (cells) + from, wrong (cell) + v, nudge
 function drawBoard(host,pz,view={},fx={}){
@@ -51,9 +36,8 @@ function drawBoard(host,pz,view={},fx={}){
   const value=i=>view.solved || pz.given.includes(i) || fill[i]!=null ? pz.solution[i] : null;
   root.appendChild(svg('rect',{x:0,y:0,width:S,height:S,rx:10,class:'g-bg'}));
 
-  const colors=cageColors(pz);
-  pz.cages.forEach((c,k)=>c.cells.forEach(i=>{ const [x,y]=xy(i);
-    root.appendChild(svg('rect',{x,y,width:100,height:100,fill:colors[k]})); }));
+  Object.keys(fill).forEach(i=>{ const [x,y]=xy(+i);   // solved by the player: light green
+    root.appendChild(svg('rect',{x,y,width:100,height:100,class:'g-done'+(fx.pop===+i?' pop':'')})); });
 
   if(sel!=null){             // row, column and box of the chosen cell, and matching digits
     const units=geometry(n).units.filter(u=>u.includes(sel));
