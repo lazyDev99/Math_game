@@ -239,33 +239,52 @@ body:not(.dark) .fin-actions #againBtn{background:#1B1D23;border-color:#1B1D23}
 
 /* ── killer grid ── */
 .player-half{gap:6px;padding:6px 10px 8px}
-#gameScreen .stim-card,body:not(.dark) .stim-card{flex:1 1 0;max-height:none;max-width:420px;background:none;border:0;box-shadow:none;border-radius:8px;padding:0}
+#gameScreen .stim-card,body:not(.dark) .stim-card{flex:1 1 0;max-height:none;max-width:420px;background:none;border:0;box-shadow:none;border-radius:8px;padding:0;animation:none;overflow:visible}
 body:not(.dark) .stim-card::before{display:none}
 .board{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.grid{width:100%;height:100%;direction:ltr;font-family:'Inter',system-ui,sans-serif}
+.grid{width:100%;height:100%;direction:ltr;font-family:'Inter',system-ui,sans-serif;overflow:visible}
+.grid *{transform-box:fill-box;transform-origin:center}
+.grid.deal{animation:deal .45s var(--ease)}
+@keyframes deal{from{transform:scale(.8) rotate(-4deg);opacity:0}}
+.grid.nudge{animation:nope .22s var(--ease)}
 .g-bg{fill:#fff}
-.g-target{fill:#bbdefb}
-.g-thin{stroke:#bec6d4;stroke-width:2}
-.g-thick{stroke:#344861;stroke-width:5}
-.g-frame{fill:none;stroke:#344861;stroke-width:7}
-.g-cage{fill:none;stroke:#5a6478;stroke-width:2.2;stroke-dasharray:9 6}
-.g-tag{fill:#fff}.g-tag.t{fill:#bbdefb}
+.g-cross{fill:#3461C9;opacity:.11}.g-same{fill:#3461C9;opacity:.28}
+.g-thin{stroke:rgba(52,72,97,.22);stroke-width:2}
+.g-thick{stroke:#344861;stroke-width:6}
+.g-frame{fill:none;stroke:#344861;stroke-width:8}
+.g-cage{fill:none;stroke:rgba(52,72,97,.6);stroke-width:2.4;stroke-dasharray:9 6}
 .g-sum{font-size:28px;font-weight:600;fill:#344861}
-.g-digit{font-size:56px;font-weight:500;text-anchor:middle;fill:#344861}
-.g-digit.q,.g-digit.note,.g-digit.answer{fill:#325aaf}
-.g-digit.q{font-weight:700}
-.g-digit.revealed{fill:#0E8F5B}
+.g-digit{font-size:58px;font-weight:600;text-anchor:middle;fill:#27354d}
+.g-digit.mine{fill:#2459D6}
+.g-digit.bad{fill:#C62F25}
+.g-digit.pop{animation:pop .42s cubic-bezier(.2,1.7,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.g-sel{fill:none;stroke:#2459D6;stroke-width:8;animation:sel .18s var(--ease)}
+@keyframes sel{from{transform:scale(1.25);opacity:0}}
+.g-wave{fill:#2FBF7A;opacity:0;animation:wave .55s ease-out}
+@keyframes wave{35%{opacity:.6;transform:scale(1.06)}}
+.g-wrong{fill:#FFB3AD}
+.g-shake{animation:shake .4s var(--ease)}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .g-hit{fill:transparent}
-.g-sel{fill:none;stroke:#325aaf;stroke-width:7;pointer-events:none}
-.g-right{fill:#8fe3b8}.g-wrong{fill:#ffb3ad}
-.g-digit.flashed{fill:#1A1D33;font-weight:700}
-.g-digit.note{fill:#b4bfd6;font-size:44px}
+.stim-card .done-overlay{display:flex;position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 22px;border-radius:40px;background:#1E9461;color:#fff;font-weight:700;font-size:18px;opacity:0;transform:scale(.7);pointer-events:none;transition:opacity .18s,transform .3s cubic-bezier(.2,1.7,.4,1)}
+.stim-card .done-overlay.show{opacity:1;transform:none}
+.half-header .half-score{font-size:18px}
+.dots{display:flex;gap:4px;justify-content:center;min-width:90px}
+.dots i{flex:1;max-width:30px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink2) 22%,transparent);overflow:hidden}
+.dots b{display:block;height:100%;background:#1E9461;transition:width .3s var(--ease)}
 .answer-row-wrap{max-width:420px}
 .answer-row{gap:6px}
 .ans-btn,.ans-btn:nth-child(n+4){grid-column:auto;height:clamp(42px,5.8vh,52px);font-size:24px}
+body:not(.dark) .ans-btn.used,.ans-btn.used{opacity:.25}
 .clock{font-size:13px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:36px;text-align:center}
 .cpu-thinking{inset:auto 0 -9px}
-.rr-answer{width:min(240px,70vw,32vh);aspect-ratio:1;flex-shrink:0}
-.rr-answer svg,.h-board svg{display:block}
-.rr-half{gap:6px;padding:8px}
+.h-board svg{display:block}
 .h-board{width:200px;aspect-ratio:1;margin:8px auto}
+
+/* pause sheet and button */
+.danger-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.danger-row .key{font-size:14px;color:var(--ink2);padding:0 6px}
+.danger-row .key.confirm{background:#C4483D;color:#fff}
+#resumeBtn{background:var(--ink);color:var(--bg);min-height:60px;font-size:18px}
+#pauseBtn{background:color-mix(in srgb,var(--ink2) 14%,transparent)}

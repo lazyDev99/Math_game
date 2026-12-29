@@ -76,11 +76,12 @@ function fitSum(g,cand,cells,sum,allDiff){
 }
 
 // Returns null if stuck, else {steps, tier, order: cells in the order solved, at: step each cell fell}.
-function logicSolve(n,cages,maxTier){
+function logicSolve(n,cages,maxTier,given=[],sol=[]){
   const g=geometry(n), total=n*(n+1)/2;
   const cand=Array(n*n).fill((1<<(n+1))-2);
   const at=Array(n*n).fill(null), order=[];
   let steps=0, tier=1;
+  given.forEach(i=>cand[i]=1<<sol[i]);
 
   const narrow=(i,mask)=>{ const m=cand[i]&mask; if(m===cand[i]) return false; cand[i]=m; return true; };
   const apply=(cells,res)=>{ let ch=false; if(res) cells.forEach((i,k)=>{ if(narrow(i,res.keep[k])) ch=true; }); return ch; };
@@ -156,30 +157,37 @@ function logicSolve(n,cages,maxTier){
 }
 
 // ── DIFFICULTY ───────────────────────────────────────
-// work = deductions the solver makes before the "?" cell falls.
+// givens = digits shown from the start. The logic solver must be able to fill
+// the WHOLE grid from them, so no puzzle ever needs a guess.
 const LEVELS={
-  normal:  {n:4, sizes:[2,2,2,3], singles:1, maxTier:2, minTier:1, work:[4,9],  pos:1},
-  complex: {n:6, sizes:[2,2,2,3], singles:3, maxTier:2, minTier:1, work:[10,22], pos:.6},
-  hard:    {n:6, sizes:[2,3,3,4], singles:1, maxTier:3, minTier:2, work:[24,48], pos:.85},
+  normal:  {n:4, sizes:[2,2,3],   givens:3, maxTier:1},
+  complex: {n:6, sizes:[2,2,3],   givens:8, maxTier:2},
+  hard:    {n:6, sizes:[2,3,3,4], givens:3, maxTier:3, minTier:2},
 };
 function genKiller(mode){
-  const L=LEVELS[mode];
+  const L=LEVELS[mode], t0=Date.now();
   let fallback=null;
-  const t0=Date.now();
-  for(let tries=0;tries<20000;tries++){
+  for(;;){
     const sol=randomSolution(L.n);
-    const cages=randomCages(L.n,sol,L.sizes,L.singles);
+    const cages=randomCages(L.n,sol,L.sizes,1);
     if(!cages) continue;
-    const res=logicSolve(L.n,cages,L.maxTier);
+    const singles=cages.filter(c=>c.cells.length===1).map(c=>c.cells[0]);
+    const given=singles.concat(shuffle(range(L.n*L.n).filter(i=>!singles.includes(i))).slice(0,L.givens-singles.length));
+    const res=logicSolve(L.n,cages,L.maxTier,given,sol);
     if(!res) continue;
-    // the "?" is never a freebie: not a one-cell cage
-    const open=res.order.filter(i=>!cages.some(c=>c.cells.length===1 && c.cells[0]===i));
-    const target=open[Math.round((open.length-1)*L.pos)];
-    const work=res.at[target];
-    const puzzle={n:L.n, cages, solution:res.values, target, work, tier:res.tier, order:res.order};
-    fallback=fallback||puzzle;
-    if(res.tier>=L.minTier && work>=L.work[0] && work<=L.work[1]) return puzzle;
-    if(Date.now()-t0>1500) break;
+    const puzzle={n:L.n, cages, solution:sol, given, tier:res.tier, order:res.order.filter(i=>!given.includes(i))};
+    if(res.tier>=(L.minTier||1)) return puzzle;
+    fallback=puzzle;
+    if(Date.now()-t0>800) return fallback;
   }
-  return fallback || genKiller(mode);
+}
+
+// Mirror image of a puzzle (left-right or top-bottom). Same logic, same
+// difficulty, but every digit sits somewhere else.
+function mirrorPuzzle(pz,axis){
+  const n=pz.n;
+  const f=i=>{ const r=Math.floor(i/n), c=i%n; return axis==='lr' ? r*n+(n-1-c) : (n-1-r)*n+c; };
+  const solution=[]; pz.solution.forEach((v,i)=>solution[f(i)]=v);
+  return {n, tier:pz.tier, solution, given:pz.given.map(f), order:pz.order.map(f),
+          cages:pz.cages.map(c=>({sum:c.sum, cells:c.cells.map(f).sort((a,b)=>a-b)}))};
 }

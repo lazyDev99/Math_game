@@ -78,7 +78,7 @@ function scheduleCpuMove(){
   const { accuracy, thinkMs } = computeCpuMove();
   if(G.cpuTimer) clearTimeout(G.cpuTimer);
   document.getElementById('cpuThinking1').classList.add('show');
-  G.cpuTimer = setTimeout(()=>attemptCpuMove(accuracy), thinkMs);
+  armCpu(accuracy, thinkMs);
 }
 
 function attemptCpuMove(accuracy){
@@ -93,7 +93,7 @@ function attemptCpuMove(accuracy){
     // Still frozen from a previous wrong guess — check back right after it thaws.
     document.getElementById('cpuThinking1').classList.remove('show');
     const wait=Math.max(150, G.frozenUntil1-performance.now()+150);
-    G.cpuTimer=setTimeout(()=>attemptCpuMove(accuracy), wait);
+    armCpu(accuracy, wait);
     return;
   }
 
@@ -116,6 +116,12 @@ function attemptCpuMove(accuracy){
   if(!G.roundOver && !G.lockedOut1){
     const retry = computeCpuMove();
     document.getElementById('cpuThinking1').classList.add('show');
-    G.cpuTimer=setTimeout(()=>attemptCpuMove(retry.accuracy), retry.thinkMs);
+    armCpu(retry.accuracy, retry.thinkMs);
   }
+}
+
+// remembers when the CPU is due, so a pause keeps its remaining thinking time
+function armCpu(accuracy,ms){
+  G.cpuAcc=accuracy; G.cpuDue=performance.now()+ms;
+  G.cpuTimer=setTimeout(()=>attemptCpuMove(accuracy), ms);
 }

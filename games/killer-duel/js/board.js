@@ -27,86 +27,101 @@ function cagePath(cage,n){
   return path;
 }
 
-// opts: solved (show answer), notes {cell:digit}, revealed Set, onCell(i)
-function drawBoard(host,pz,opts={}){
-  const n=pz.n, S=n*100, {bh,bw}=KILLER_SHAPES[n];
-  const root=svg('svg',{viewBox:`-4 -4 ${S+8} ${S+8}`, class:'grid n'+n});
-  root.appendChild(svg('rect',{x:0,y:0,width:S,height:S,class:'g-bg'}));
-  const tx=pz.target%n*100, ty=Math.floor(pz.target/n)*100;
-  root.appendChild(svg('rect',{x:tx,y:ty,width:100,height:100,class:'g-target'}));
+// Soft tint per cage, chosen so touching cages differ.
+const TINTS=['#FFE3E0','#E0EDFF','#E2F6E6','#FFF1CC','#EFE5FF','#DDF4F6'];
+function cageColors(pz){
+  const n=pz.n, owner=[]; pz.cages.forEach((c,k)=>c.cells.forEach(i=>owner[i]=k));
+  const col=[];
+  pz.cages.forEach((c,k)=>{
+    const near=new Set();
+    c.cells.forEach(i=>{ const r=Math.floor(i/n), x=i%n;
+      [[r-1,x],[r+1,x],[r,x-1],[r,x+1]].forEach(([a,b])=>{ if(a>=0&&b>=0&&a<n&&b<n) near.add(col[owner[a*n+b]]); }); });
+    const free=TINTS.map((_,t)=>t).filter(t=>!near.has(t));
+    col[k]=free[k%free.length];
+  });
+  return col.map(t=>TINTS[t]);
+}
+
+// view: fill {cell:digit}, sel, solved (show answer)
+// fx:   deal, pop (cell), wave (cells) + from, wrong (cell) + v, nudge
+function drawBoard(host,pz,view={},fx={}){
+  const n=pz.n, S=n*100, {bh,bw}=KILLER_SHAPES[n], fill=view.fill||{}, sel=view.sel;
+  const xy=i=>[i%n*100, Math.floor(i/n)*100];
+  const root=svg('svg',{viewBox:`-6 -6 ${S+12} ${S+12}`, class:'grid'+(fx.deal?' deal':'')+(fx.nudge?' nudge':'')});
+  const value=i=>view.solved || pz.given.includes(i) || fill[i]!=null ? pz.solution[i] : null;
+  root.appendChild(svg('rect',{x:0,y:0,width:S,height:S,rx:10,class:'g-bg'}));
+
+  const colors=cageColors(pz);
+  pz.cages.forEach((c,k)=>c.cells.forEach(i=>{ const [x,y]=xy(i);
+    root.appendChild(svg('rect',{x,y,width:100,height:100,fill:colors[k]})); }));
+
+  if(sel!=null){             // row, column and box of the chosen cell, and matching digits
+    const units=geometry(n).units.filter(u=>u.includes(sel));
+    const cross=new Set(units.flat()), v=value(sel);
+    for(let i=0;i<n*n;i++){
+      const [x,y]=xy(i);
+      if(v!=null && value(i)===v) root.appendChild(svg('rect',{x,y,width:100,height:100,class:'g-same'}));
+      else if(cross.has(i)) root.appendChild(svg('rect',{x,y,width:100,height:100,class:'g-cross'}));
+    }
+  }
   for(let k=1;k<n;k++){
     root.appendChild(svg('path',{d:`M${k*100} 0V${S}`,class:k%bw?'g-thin':'g-thick'}));
     root.appendChild(svg('path',{d:`M0 ${k*100}H${S}`,class:k%bh?'g-thin':'g-thick'}));
   }
-  root.appendChild(svg('rect',{x:0,y:0,width:S,height:S,class:'g-frame'}));
+  root.appendChild(svg('rect',{x:0,y:0,width:S,height:S,rx:10,class:'g-frame'}));
+  if(fx.wave) fx.wave.forEach(i=>{ const [x,y]=xy(i), [fx0,fy0]=xy(fx.from);
+    const r=svg('rect',{x:x+4,y:y+4,width:92,height:92,rx:12,class:'g-wave'});
+    r.style.animationDelay=(Math.abs(x-fx0)+Math.abs(y-fy0))*.55+'ms'; root.appendChild(r); });
   pz.cages.forEach(c=>{
     root.appendChild(svg('path',{d:cagePath(c,n),class:'g-cage'}));
-    const f=c.cells[0], x=f%n*100, y=Math.floor(f/n)*100;
-    root.appendChild(svg('rect',{x:x+3,y:y+3,width:String(c.sum).length*17+8,height:28,class:f===pz.target?'g-tag t':'g-tag'}));
-    root.appendChild(svg('text',{x:x+6,y:y+28,class:'g-sum'},c.sum));
+    const [x,y]=xy(c.cells[0]);
+    root.appendChild(svg('text',{x:x+11,y:y+32,class:'g-sum'},c.sum));
   });
-  const f=opts.flash;
-  if(f) root.appendChild(svg('rect',{x:f.cell%n*100,y:Math.floor(f.cell/n)*100,width:100,height:100,class:f.ok?'g-right':'g-wrong'}));
+  if(sel!=null){ const [x,y]=xy(sel); root.appendChild(svg('rect',{x:x+4,y:y+4,width:92,height:92,rx:12,class:'g-sel'})); }
+  if(fx.wrong!=null){ const [x,y]=xy(fx.wrong);
+    const g=svg('g',{class:'g-shake'});
+    g.appendChild(svg('rect',{x:x+4,y:y+4,width:92,height:92,rx:12,class:'g-wrong'}));
+    g.appendChild(svg('text',{x:x+50,y:y+79,class:'g-digit bad'},fx.v));
+    root.appendChild(g);
+  }
   for(let i=0;i<n*n;i++){
-    const x=i%n*100, y=Math.floor(i/n)*100;
-    const single=pz.cages.some(c=>c.cells.length===1 && c.cells[0]===i);   // a free digit
-    const shown=!single && opts.revealed && opts.revealed.has(i);
-    let text=null, cls='g-digit';
-    if(opts.solved){ text=pz.solution[i]; if(i===pz.target) cls+=' answer'; }
-    else if(single){ text=pz.solution[i]; }
-    else if(shown){ text=pz.solution[i]; cls+=' revealed'; }
-    else if(i===pz.target){ text='?'; cls+=' q'; }
-    else if(opts.notes && opts.notes[i]){ text=opts.notes[i]; cls+=' note'; }
-    if(f && f.cell===i && !opts.solved){ text=f.v; cls='g-digit flashed'; }
-    if(text!=null) root.appendChild(svg('text',{x:x+50,y:y+79,class:cls},text));
-    if(opts.onCell && !single && !shown){
+    const [x,y]=xy(i), v=value(i);
+    if(v!=null) root.appendChild(svg('text',{x:x+50,y:y+79,
+      class:'g-digit'+(pz.given.includes(i)?'':' mine')+(fx.pop===i?' pop':'')},v));
+    if(view.onCell){
       const hit=svg('rect',{x,y,width:100,height:100,class:'g-hit','data-cell':i});
-      hit.addEventListener('pointerdown',e=>{ e.preventDefault(); opts.onCell(i); });
+      hit.addEventListener('pointerdown',e=>{ e.preventDefault(); view.onCell(i); });
       root.appendChild(hit);
     }
-  }
-  if(opts.selected!=null){
-    const i=opts.selected;
-    root.appendChild(svg('rect',{x:i%n*100+5,y:Math.floor(i/n)*100+5,width:90,height:90,class:'g-sel'}));
   }
   host.textContent=''; host.appendChild(root);
 }
 
-function paintBoard(p){
-  drawBoard(document.getElementById('board'+p), G.puzzle, {
-    notes:G.notes[p-1], revealed:G.revealed, selected:G.sel[p-1], flash:G.flash[p-1],
+function paintBoard(p,fx){
+  const me=G.p[p-1];
+  drawBoard(byP('board',p), me.pz, { fill:me.fill, sel:me.sel,
     onCell:i=>{
-      if(!G.roundActive || (p===1 && G.vsCPU)) return;
-      G.sel[p-1]=i; paintBoard(p);
+      if(!G.active || me.busy || (p===1 && G.vsCPU)) return;
+      me.sel=i; sndUi(); paintBoard(p);
     }
-  });
+  }, fx);
 }
-// A bottom key fills the selected cell. On the "?" cell it is your final answer.
-function press(p,v,btn){
-  if(!G.roundActive || G.roundOver || isFrozen(p) || (p===1 && G.vsCPU)) return;
-  const i=G.sel[p-1], pz=G.puzzle;
-  if(i===pz.target){ tap(p,String(v),btn); return; }
-  if(G.notes[p-1][i] || G.revealed.has(i)) return;       // already solved
-  const ok=pz.solution[i]===v, round=G.round;
-  if(ok){ G.notes[p-1][i]=v; sndUi(); }
-  else {                                                 // a short freeze stops trial and error
-    G['frozenUntil'+p]=performance.now()+CELL_FREEZE_MS;
-    refreshFreezeVisuals(p); sndWrong();
-  }
-  const flash=G.flash[p-1]={cell:i,v,ok};
-  paintBoard(p);
-  setTimeout(()=>{ if(G.round===round && G.flash[p-1]===flash){ G.flash[p-1]=null; paintBoard(p); } },FLASH_MS);
-}
-function paintBoards(){ paintBoard(1); paintBoard(2); }
 
-// Answer keys stay in number order: faster to find than a shuffled row.
-function buildAnswers(n){
-  [1,2].forEach(p=>{
-    const row=document.getElementById('btns'+p); row.textContent=''; row.style.gridTemplateColumns=`repeat(${n},1fr)`;
-    for(let v=1;v<=n;v++){
-      const b=document.createElement('button'); b.className='ans-btn'; b.dataset.choice=v; b.textContent=v;
-      b.addEventListener('pointerdown',e=>{ e.preventDefault(); press(p,v,b); });
-      row.appendChild(b);
-    }
+// Keys stay in number order. A digit with every copy placed dims out.
+function buildAnswers(p){
+  const n=G.p[p-1].pz.n, row=byP('btns',p);
+  row.textContent=''; row.style.gridTemplateColumns=`repeat(${n},1fr)`;
+  for(let v=1;v<=n;v++){
+    const b=document.createElement('button'); b.className='ans-btn'; b.dataset.choice=v; b.textContent=v;
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); if(!(p===1 && G.vsCPU)) press(p,v,b); });
+    row.appendChild(b);
+  }
+  paintKeys(p);
+}
+function paintKeys(p){
+  const me=G.p[p-1], n=me.pz.n;
+  byP('btns',p).querySelectorAll('button').forEach(b=>{
+    const v=+b.dataset.choice;
+    b.classList.toggle('used', range(n*n).filter(i=>isShown(me,i) && me.pz.solution[i]===v).length===n);
   });
 }

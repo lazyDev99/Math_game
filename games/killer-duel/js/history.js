@@ -2,8 +2,8 @@
 const HISTORY_KEY='killerduel_last_game';
 
 function saveHistory(){
-  const game={ when:Date.now(), mode:G.mode, names:[G.p1,G.p2], vsCPU:G.vsCPU,
-               score:[G.correct1,G.correct2], rounds:G.log };
+  const game={ v:2, when:Date.now(), mode:G.mode, names:G.p.map(x=>x.name), vsCPU:G.vsCPU, winner:G.winner, total:G.total,
+    wrong:G.p.map(x=>x.wrong), times:G.p.map(x=>x.done), set:G.set };
   try{ localStorage.setItem(HISTORY_KEY,JSON.stringify(game)); }catch(e){}
 }
 function loadHistory(){
@@ -17,54 +17,35 @@ function node(tag,cls,text){
   if(text!=null) e.textContent=text;
   return e;
 }
-// Stats for one player over a set of rounds.
-function playerStats(rounds,p){
-  const times=rounds.filter(r=>r.winner===p).map(r=>r.ms);
-  return { solved:times.length,
-           avg:times.length ? times.reduce((a,b)=>a+b,0)/times.length : null,
-           wrong:rounds.reduce((n,r)=>n+r['wrong'+p].length,0) };
-}
-function statCard(title,rounds,game){
-  const card=node('div','h-card');
-  card.appendChild(node('div','h-title',title+' · '+rounds.length+(rounds.length===1?' puzzle':' puzzles')));
-  [1,2].forEach(p=>{
-    const s=playerStats(rounds,p), row=node('div','h-row');
-    row.appendChild(node('span','h-name p'+p,game.names[p-1]));
-    row.appendChild(node('span','h-avg',secs(s.avg)));
-    row.appendChild(node('span','h-sub',s.solved+' solved · '+s.wrong+' wrong'));
-    card.appendChild(row);
-  });
-  return card;
-}
 function renderHistory(){
   const body=document.getElementById('historyBody'); body.textContent='';
   const game=loadHistory();
-  if(!game){ body.appendChild(node('p','h-note','No finished match yet. Play one and its stats will show up here.')); return; }
-
-  const mode={normal:'Normal',complex:'Complex',hard:'Hard'}[game.mode]||game.mode;
-  body.appendChild(node('p','h-note',new Date(game.when).toLocaleString()+' · '+mode+' · '+game.score[0]+'–'+game.score[1]));
-  body.appendChild(node('p','h-note','Times are average solve times. Only the player who wins a round gets a time.'
-    +(game.vsCPU?' CPU times are simulated.':'')));
+  if(!game || game.v!==2){ body.appendChild(node('p','h-note','No finished match yet. Play one and its stats will show up here.')); return; }
+  const mode={normal:'Normal, 4×4',complex:'Complex, 6×6',hard:'Hard, 6×6'}[game.mode];
+  body.appendChild(node('p','h-note',new Date(game.when).toLocaleString()+' · '+mode));
+  body.appendChild(node('p','h-note',game.names[game.winner-1]+' won in '+clockText(game.total)+(game.vsCPU?'. CPU times are simulated.':'.')));
 
   body.appendChild(node('h3',null,'Overall'));
-  body.appendChild(statCard('All puzzles',game.rounds,game));
-  body.appendChild(node('h3',null,'By grid'));
-  [...new Set(game.rounds.map(r=>r.cat))].sort().forEach(cat=>
-    body.appendChild(statCard(cat,game.rounds.filter(r=>r.cat===cat),game)));
+  const card=node('div','h-card');
+  [0,1].forEach(p=>{
+    const done=game.times[p], row=node('div','h-row');
+    row.appendChild(node('span','h-name p'+(p+1),game.names[p]));
+    row.appendChild(node('span','h-avg',done.length ? secs(done.reduce((a,d)=>a+d.ms,0)/done.length) : '—'));
+    row.appendChild(node('span','h-sub',done.length+' solved · '+game.wrong[p]+' wrong'));
+    card.appendChild(row);
+  });
+  body.appendChild(card);
 
   body.appendChild(node('h3',null,'Every puzzle'));
-  game.rounds.forEach((r,i)=>{
-    const card=node('div','h-card');
-    card.appendChild(node('div','h-title',(i+1)+'. '+r.cat));
-    const q=node('div','h-board'); card.appendChild(q);
-    drawBoard(q, r.puzzle, {solved:true});
-    if(r.hints) card.appendChild(node('div','h-sub',r.hints+(r.hints===1?' hint':' hints')+' revealed'));
-    card.appendChild(node('div','h-who '+(r.winner?'p'+r.winner:'none'),
-      r.winner ? game.names[r.winner-1]+' solved it in '+secs(r.ms) : 'Not solved'));
-    [1,2].forEach(p=>{
-      if(r['wrong'+p].length) card.appendChild(node('div','h-sub',game.names[p-1]+' wrong at '+r['wrong'+p].map(secs).join(', ')));
+  game.set.forEach((pz,id)=>{
+    const c=node('div','h-card');
+    c.appendChild(node('div','h-title','Puzzle '+(id+1)));
+    const q=node('div','h-board'); c.appendChild(q); drawBoard(q,pz,{solved:true});
+    [0,1].forEach(p=>{
+      const d=game.times[p].find(x=>x.id===id);
+      c.appendChild(node('div','h-who p'+(p+1),game.names[p]+': '+(d?secs(d.ms):'not finished')));
     });
-    body.appendChild(card);
+    body.appendChild(c);
   });
 }
 

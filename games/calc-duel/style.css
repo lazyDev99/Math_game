@@ -236,3 +236,10 @@ body:not(.dark) .fin-actions #againBtn{background:#1B1D23;border-color:#1B1D23}
   .player-half:has(.stim-card.puzzle) .answer-row{gap:6px}
   .player-half:has(.stim-card.puzzle) .first-hint{display:none}
 }
+
+/* pause sheet and button */
+.danger-row{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:22px}
+.danger-row .key{font-size:14px;color:var(--ink2);padding:0 6px}
+.danger-row .key.confirm{background:#C4483D;color:#fff}
+#resumeBtn{background:var(--ink);color:var(--bg);min-height:60px;font-size:18px}
+#pauseBtn{background:color-mix(in srgb,var(--ink2) 14%,transparent)}

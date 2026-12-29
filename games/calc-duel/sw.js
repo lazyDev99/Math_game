@@ -1,5 +1,5 @@
 // Network first, so a new upload shows up at once; the cache is only for offline play.
-const CACHE='calcduel-v1';
+const CACHE='calcduel-v2';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{

@@ -1,5 +1,5 @@
 // ── SCREENS ──────────────────────────────────────────
-const SCR = {history:'historyScreen',title:'titleScreen',countdown:'countdownScreen',game:'gameScreen',result:'roundResult',final:'finalScreen'};
+const SCR = {history:'historyScreen',title:'titleScreen',countdown:'countdownScreen',game:'gameScreen',final:'finalScreen'};
 function show(name){ Object.values(SCR).forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==SCR[name])); }
 
 // ── localStorage NAME PERSISTENCE ───────────────────
@@ -38,9 +38,9 @@ const modeComplexBtn=document.getElementById('modeComplexBtn');
 const modeHardBtn=document.getElementById('modeHardBtn');
 const modeDesc=document.getElementById('modeDesc');
 const MODE_DESCRIPTIONS={
-  normal:'4×4 grid. A quick warm-up duel.',
-  complex:'6×6 grid. More room, more cages.',
-  hard:'6×6 with larger cages and almost no given digits. You need the row-total trick.'
+  normal:'4×4 grids. First to fill them all wins.',
+  complex:'6×6 grids with several digits given.',
+  hard:'6×6 with larger cages and fewer given digits.'
 };
 function setMode(m){
   mode=m;
@@ -48,6 +48,7 @@ function setMode(m){
   modeComplexBtn.classList.toggle('active',m==='complex');
   modeHardBtn.classList.toggle('active',m==='hard');
   modeDesc.textContent=MODE_DESCRIPTIONS[m];
+  setCount(DEFAULT_COUNT[m]);
 }
 modeNormalBtn.addEventListener('click',()=>setMode('normal'));
 modeComplexBtn.addEventListener('click',()=>setMode('complex'));
@@ -97,10 +98,11 @@ diffBtns.above.addEventListener('click',()=>setCpuDifficulty('above'));
 diffBtns.elite.addEventListener('click',()=>setCpuDifficulty('elite'));
 
 
-// ── ROUNDS COUNTER ───────────────────────────────────
-let rounds=3;
-document.getElementById('rMinus').addEventListener('click',()=>{ if(rounds>1){rounds--;document.getElementById('rVal').textContent=rounds;} });
-document.getElementById('rPlus').addEventListener('click',()=>{ if(rounds<15){rounds++;document.getElementById('rVal').textContent=rounds;} });
+// ── PUZZLE COUNT ─────────────────────────────────────
+let count=DEFAULT_COUNT.normal;
+function setCount(v){ count=clamp(v,1,6); document.getElementById('rVal').textContent=count; }
+document.getElementById('rMinus').addEventListener('click',()=>setCount(count-1));
+document.getElementById('rPlus').addEventListener('click',()=>setCount(count+1));
 
 // ── START ────────────────────────────────────────────
 document.getElementById('startBtn').addEventListener('click',()=>{
@@ -115,8 +117,9 @@ document.getElementById('startBtn').addEventListener('click',()=>{
     n1 = humanName;
     n2 = document.getElementById('name2').value.trim()||'Red Player';
   }
-  G=freshState(n1,n2,rounds,mode,isCPU,cpuDifficulty);
-  countdown(()=>nextRound());
+  if(G.p) stopMatch();
+  G=newMatch([n1,n2],count,mode,isCPU,cpuDifficulty);
+  countdown(()=>startMatch());
 });
 
 // ── COUNTDOWN ────────────────────────────────────────
@@ -135,9 +138,4 @@ function countdown(cb){
   clearCountdown(); show('countdown');
   [3,2,1].forEach((n,i)=>cdTimers.push(setTimeout(()=>{ cdShow(n,'Get ready'); sndCount(); },i*600)));
   cdTimers.push(setTimeout(()=>{ sndGo(); cb(); },1800));
-}
-function interlude(cb){
-  clearCountdown(); show('countdown');
-  cdShow('Round '+(G.round+1),G.round+1===G.total?'Last one':'',true); sndCount();
-  cdTimers.push(setTimeout(cb,650));
 }

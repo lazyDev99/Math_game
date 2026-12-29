@@ -20,7 +20,7 @@
 
 <div class="screen" id="titleScreen">
   <div class="top-bar">
-    <a class="icon-btn" href="../../index.html" aria-label="All games"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="icon-btn home-link" href="../../index.html" aria-label="All games"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
     <span class="spacer"></span>
     <button class="icon-btn" id="soundToggle" aria-label="Sound"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
     <button class="icon-btn" id="darkToggle" aria-label="Light or dark"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 000-16z" fill="currentColor"/></svg></button>
@@ -129,9 +129,12 @@
 <div class="modal-backdrop" id="pauseModal">
   <div class="modal-box">
     <h2>Paused</h2>
-    <p>Resuming gives a new question for this round.</p>
+    <p>Your question is kept.</p>
     <button class="key modal-close" id="resumeBtn">Resume</button>
-    <button class="key modal-close" id="quitBtn">Quit match</button>
+    <div class="danger-row">
+      <button class="key modal-close" id="restartBtn">Restart</button>
+      <button class="key modal-close" id="quitBtn">Quit</button>
+    </div>
   </div>
 </div>
 
@@ -243,6 +246,7 @@
 <script src="../../shared/js/utils.js"></script>
 <script src="../../shared/js/audio.js"></script>
 <script src="../../shared/js/fx.js"></script>
+<script src="../../shared/js/nav.js"></script>
 <script src="js/config.js"></script>
 <script src="js/questions/choices.js"></script>
 <script src="js/questions/classic.js"></script>

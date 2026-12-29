@@ -48,3 +48,5 @@ function sndFanfare(){
   [523,659,784,1047].forEach((f,i)=>tone(f,{type:'triangle',gain:.2,at:i*.1,len:.3}));
   [523,659,784].forEach(f=>tone(f,{gain:.1,at:.42,len:.8}));
 }
+// a digit lands; a brighter pair when it completes a line or cage
+const sndPlace=(player,big)=>{ const b=player===1?784:659; tone(b,{type:'triangle',gain:.16,len:.09}); if(big) tone(b*1.5,{type:'triangle',gain:.14,at:.07,len:.18}); buzz(12); };

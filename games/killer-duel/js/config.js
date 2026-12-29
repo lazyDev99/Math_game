@@ -1,14 +1,9 @@
 // ── CONFIG ──────────────────────────────────────────
-// Times are estimates; tune them after a few real matches.
-const TIMING={
-  //          typical solve, freeze on a wrong tap, first hint, then every
-  normal:  {typical:40,  freeze:10, hint:90,  every:30},
-  complex: {typical:90,  freeze:18, hint:150, every:40},
-  hard:    {typical:150, freeze:25, hint:240, every:60},
-};
-const FAST_WRONG_FRAC = 0.25;   // wrong within 25% of typical time = a guess
-const FAST_WRONG_MULT = 1.6;
-const MAX_GUESSES_PER_ROUND = 2;
-const CELL_FREEZE_MS = 5000;    // wrong digit in an ordinary cell
-const FLASH_MS = 900;           // how long right/wrong feedback shows
-const RESULT_MS = 6000;         // solved grid stays up (tap to skip)
+const DEFAULT_COUNT={normal:3, complex:2, hard:2};   // puzzles per match
+// Anti-guessing: this many wrong digits inside the window freezes that side.
+// Right digits don't reset the count, or guessing would still pay.
+const WRONG_LIMIT=3, WRONG_WINDOW_MS=30000;
+const PENALTY_MS=15000, PENALTY_STEP_MS=5000, PENALTY_MAX_MS=30000;
+const NEXT_PUZZLE_MS=1300;      // celebration before the next grid
+// CPU seconds per digit (estimates, not measured data)
+const CPU_PACE={normal:6, complex:7, hard:10};

@@ -45,6 +45,10 @@ function nextRound(){
 
   show('game');
 
+  startRound();
+}
+// The short beat before answers count.
+function startRound(){
   clearTimeout(G.startTimer);
   G.startTimer=setTimeout(()=>{
     G.roundActive=true;

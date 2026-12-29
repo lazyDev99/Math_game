@@ -2,19 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Games</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FAFAFB">
+<title>Math Duels</title>
+<link rel="icon" href="games/calc-duel/icons/icon-192.png">
 <link rel="stylesheet" href="shared/css/base.css">
 <style>
-body{font-family:var(--font);background:var(--bg);color:var(--ink);padding:40px 20px;max-width:420px;margin:auto;min-height:100vh}
-.card{display:block;margin-top:20px;padding:20px;background:var(--surface);border-radius:var(--r);box-shadow:0 4px 0 var(--edge);color:inherit;text-decoration:none}
-.card p{color:var(--ink2);font-size:14px;margin-top:6px}
+@font-face{font-family:'Inter';font-weight:500;font-display:swap;src:url(shared/fonts/inter-500.woff) format('woff')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(shared/fonts/inter-600.woff) format('woff')}
+body{font-family:'Inter',system-ui,sans-serif;background:#FAFAFB;color:#1B1D23;min-height:100vh;min-height:100dvh;display:flex;-webkit-tap-highlight-color:transparent}
+main{margin:auto;width:min(420px,100%);padding:32px 20px}
+h1{font-size:34px;font-weight:600;letter-spacing:-.02em;text-align:center}
+.lead{color:#6B707C;text-align:center;margin:6px 0 30px;font-size:15px}
+.card{display:block;margin-top:16px;background:#fff;border:1px solid #E6E8EC;border-radius:24px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 4px 18px rgba(27,29,35,.07);transition:transform .12s;animation:rise .4s ease-out backwards}
+.card:nth-of-type(2){animation-delay:.08s}
+.card:active{transform:scale(.975)}
+.art{display:flex;justify-content:center;padding:22px;background:var(--tint)}
+.art svg{width:96px;height:96px}
+.info{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.info h2{font-size:19px;font-weight:600}
+.info p{font-size:13px;color:#6B707C;margin-top:3px;line-height:1.45}
+.go{margin-inline-start:auto;flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--main);display:flex;align-items:center;justify-content:center}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (max-height:700px){main{padding-block:16px}.art{padding:10px}.art svg{width:72px;height:72px}.lead{margin-bottom:8px}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
 </style>
 </head>
-<body class="dark">
-<h1>Math Games</h1>
+<body>
+<main>
+<h1>Math Duels</h1>
+<p class="lead">Two players, one phone.</p>
 <!-- one card per game -->
-<a class="card" href="games/calc-duel/index.html"><h2>CALC DUEL</h2><p>1v1 math duel on one phone, or against the CPU.</p></a>
-<a class="card" href="games/killer-duel/index.html"><h2>KILLER DUEL</h2><p>1v1 Killer Sudoku: first to crack the ? cell wins.</p></a>
+<a class="card" style="--tint:#E8EEFF;--main:#3461C9" href="games/calc-duel/index.html">
+  <div class="art"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#C4483D"/><path d="M0 54V26C0 12 12 0 26 0h56c14 0 26 12 26 26v28z" fill="#3461C9"/><g stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M44 18l20 20M64 18L44 38M42 81h24"/></g><g fill="#fff"><circle cx="54" cy="68" r="5"/><circle cx="54" cy="94" r="5"/></g></svg></div>
+  <div class="info"><div><h2>Calc Duel</h2><p>Quick-fire maths. First right answer takes the round.</p></div><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</a>
+<a class="card" style="--tint:#E4F5EC;--main:#1E9461" href="games/killer-duel/index.html">
+  <div class="art"><svg viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="24" fill="#344861"/><rect x="14" y="14" width="80" height="80" rx="4" fill="#fff"/><rect x="14" y="14" width="40" height="40" fill="#bbdefb"/><rect x="54" y="54" width="40" height="40" fill="#E2F6E6"/><path d="M54 14v80M14 54h80" stroke="#344861" stroke-width="4"/><path d="M22 22h66v24H46v42H22z" fill="none" stroke="#325aaf" stroke-width="3" stroke-dasharray="7 5"/></svg></div>
+  <div class="info"><div><h2>Killer Duel</h2><p>Killer Sudoku race. First to fill every grid wins.</p></div><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+</a>
+</main>
 </body>
 </html>
